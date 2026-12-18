@@ -10,7 +10,11 @@ function dashboard(D) {
   const entities = {'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'};
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => entities[c]);
   const color = i => `var(--c${i})`;
-  const measure = (name,values,c) => ({name, values:cut(values), c});
+  const yearBefore = date => (Number(date.slice(0,4))-1)+date.slice(4);
+  const previous = D.months.map(date => D.months.indexOf(yearBefore(date)));
+  const divide = (value,prior) => value != null && prior > 0 ? value/prior : null;
+  const combine = arrays => D.months.map((_,i) => arrays.every(a => a[i] != null) ? sum(arrays.map(a => a[i])) : null);
+  const measure = (name,values,c) => ({name, raw:values, values:cut(values), c});
   const ransomware = measure('Ransomware victim claims', S.ransomware, color(1));
   const cves = measure('New CVEs', S.cves, color(2));
   const kev = measure('KEV additions', S.kev, color(3));
@@ -18,7 +22,7 @@ function dashboard(D) {
   linked.dash = true;
   const ramp = {'assist':'var(--assist)', 'semi-autonomous':'var(--semi)', 'autonomous':'var(--auto)'};
   const autonomy = Object.entries(ramp).map(([name,c]) => measure(name, S.autonomy[name], c));
-  const aiCounts = months.map((_,i) => autonomy[0].values[i] == null ? null : sum(autonomy.map(v => v.values[i])));
+  const aiCounts = combine(Object.values(S.autonomy));
   const ai = measure('Reported AI-enabled attacks (incl. suspected)', aiCounts, color(7));
   const sectors = Object.entries(S.sectors).map(([key,values],i) =>
     measure(key, values, key === 'Other' ? 'var(--other)' : color(i+1)));
@@ -32,22 +36,23 @@ function dashboard(D) {
   const legend = entries => `<div class="legend">${entries.map(e => `<span class="${e.dash ? 'dashed' : ''}" style="--mark:${e.c}">${esc(e.name)}</span>`).join('')}</div>`;
   const link = (url,title) => /^https?:\/\//i.test(url) ? `<a href="${esc(url)}" rel="noopener">${esc(title)}</a>` : esc(title);
   $('#snapshot').textContent = 'Data snapshot: ' + D.fetched_at.slice(0,10);
-  const recentMonths = new Set(months.slice(-13,-1));
+  const endComplete = months[n-1] === D.partial_month ? n-1 : n;
+  const recentMonths = new Set(months.slice(endComplete-12,endComplete));
   const recentCases = D.incidents.filter(item => recentMonths.has(item.date.slice(0,7)));
   $('#stats').innerHTML = [ransomware,cves,kev,ai].map(series => {
-    const recent = series.values.slice(-13,-1), prior = series.values.slice(-25,-13);
+    const recent = series.values.slice(endComplete-12,endComplete), prior = series.values.slice(endComplete-24,endComplete-12);
     const total = recent.includes(null) ? null : sum(recent);
     const change = total == null || prior.includes(null) || !sum(prior) ? null : (total/sum(prior)-1)*100;
     const comparison = change == null ? 'Change unavailable' : `${change >= 0 ? '+' : ''}${Math.round(change)}% vs prior 12 months`;
     let share = '';
     if (series === ai && total) {
-      const advanced = sum(autonomy.slice(1).flatMap(e => e.values.slice(-13,-1)));
+      const advanced = sum(autonomy.slice(1).flatMap(e => e.values.slice(endComplete-12,endComplete)));
       const mix = ['CONFIRMED','STRONG','SUSPECTED'].map(level =>
         recentCases.filter(item => item.confidence === level).length + ' ' + level.toLowerCase());
       share = `<small>${esc(mix.join(' / '))}</small><small>${esc(Math.round(100*advanced/total))}% semi-autonomous or autonomous</small>`;
     }
     return `<div class="tile" style="--mark:${series.c}">${esc(series.name)}<strong>${esc(fmt(total))}</strong><small>${esc(comparison)}</small>${share}</div>`;
-  }).join('') + `<small class="period">Last 12 complete months (${esc(months[n-13])} to ${esc(months[n-2])}) compared with the 12 before.</small>`;
+  }).join('') + `<small class="period">Last 12 complete months (${esc(months[endComplete-12])} to ${esc(months[endComplete-1])}) compared with the 12 before.</small>`;
   $('#sources').innerHTML = Object.entries(D.sources).map(([name,source]) => {
     const date = source.fetched_at?.slice(0,10) || (name === 'FBI IC3' ? 'Fixed figures' : 'Unavailable');
     return `<p>${link(source.url,name)} · ${esc(date)}<small>${esc(source.note)}</small></p>`;
@@ -65,10 +70,116 @@ function dashboard(D) {
   }
   window.addEventListener('scroll', event => { if (event.target !== tip) clearTip(); }, true);
   document.addEventListener('keydown', event => { if (event.key === 'Escape') clearTip(); });
-  document.addEventListener('pointerdown', event => { if (!event.target.closest('#harm svg, #trend svg, [data-role], [data-year], [data-loss], #tip')) clearTip(); });
+  document.addEventListener('pointerdown', event => { if (!event.target.closest('#comparison svg, #harm svg, #trend svg, [data-role], [data-year], [data-loss], #tip')) clearTip(); });
   const line = (x1,y1,x2,y2,stroke='var(--grid)',more='') => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${stroke}" ${more}/>`;
   const label = (x,y,text,anchor='start') => `<text x="${x}" y="${y}" text-anchor="${anchor}">${esc(text)}</text>`;
   const svg = (width,height,body,title) => `<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(title)}">${body}</svg>`;
+  function comparison() {
+    const dates = D.months.filter(m => m !== D.partial_month).slice(-24);
+    const current = dates.slice(-3), prior = current.map(yearBefore);
+    const monthName = date => new Date(date+'-01T00:00Z').toLocaleString('en-US', {month:'short',timeZone:'UTC'});
+    const period = ([start,,end]) => monthName(start) + (start.slice(0,4) === end.slice(0,4) ? '' : ' '+start.slice(0,4))
+      + ' to ' + monthName(end) + ' ' + end.slice(0,4);
+    $('#window').textContent = period(current) + ' vs ' + period(prior);
+    const advanced = combine([S.autonomy['semi-autonomous'], S.autonomy.autonomous]);
+    const rows = [
+      ['New CVEs', S.cves, cves.c, 'Counts bugs found and filed, not attacks. Part of the rise is faster discovery, likely including AI-assisted discovery.'],
+      ['CISA KEV additions', S.kev, kev.c, 'Each entry is a flaw CISA confirms was exploited in the wild. The most direct harm signal here.'],
+      ['Ransomware leak-site claims', S.ransomware, ransomware.c, 'Victims named on leak sites. Grew about 35% a year in 2025 and 2026; no sudden break.'],
+      ['Reported AI-enabled attacks', aiCounts, ai.c, 'Counts of public reports, which rise with media attention.'],
+      ['AI attacks that are semi-autonomous or autonomous', advanced, ramp['semi-autonomous'], 'Small numbers. Reports where AI carried out steps of the attack itself.']
+    ].map(([name,values,c,note]) => {
+      const excluded = date => values === S.kev && date === S.kev_initial_load;
+      const at = date => excluded(date) ? null : values[D.months.indexOf(date)];
+      const total = range => {
+        const counts = range.filter(date => !excluded(date)).map(at);
+        return counts.every(Number.isFinite) ? sum(counts) : null;
+      };
+      const now = total(current), before = total(prior);
+      const ratio = divide(now,before);
+      const multiple = ratio == null ? fmt(null) : ratio.toFixed(1)+'x';
+      return {name,c,note,now:fmt(now),before:fmt(before),ratio,multiple,history:dates.map(at)};
+    });
+    const logs = rows.filter(r => r.ratio > 0).map(r => Math.log2(r.ratio));
+    const low = Math.min(-1,Math.floor(Math.min(...logs)));
+    const high = Math.max(1,Math.ceil(Math.max(...logs)));
+    const pos = v => 100*(Math.log2(v)-low)/(high-low);
+    const ticks = Array.from({length:high-low+1},(_,i) => 2**(low+i));
+    const guides = labels => ticks.map(v => `<span class="${v === 1 ? 'base' : ''}" style="left:${pos(v)}%">${labels ? fmt(v)+'x' : ''}</span>`).join('');
+    function spark({name,history,c}) {
+      const max = Math.max(1,...history);
+      const points = history.map((v,i) => v == null ? '' : `${history[i-1] == null ? 'M' : 'L'}${i*5} ${29-27*v/max}`).join(' ');
+      return svg(117,32,`<path d="${points}" stroke="${c}" stroke-width="2" fill="none"/>`,name+' monthly counts');
+    }
+    const host = $('#comparison'), toggle = $('#recent-toggle');
+    let asTable = false;
+    function draw() {
+      toggle.textContent = asTable ? 'Show as chart' : 'Show as table';
+      if (asTable) {
+        host.innerHTML = '<div class="scroll">'+table(['Indicator',period(current),period(prior),'Multiple','Caveat'],
+          rows.map(r => [r.name,r.now,r.before,r.multiple,r.note]))+'</div>';
+        return;
+      }
+      host.innerHTML = `<div class="compare headings"><span>Indicator</span><span>Latest</span><span>Year ago</span><span>Multiple</span><div class="track">${guides(true)}</div><span>Last ${dates.length} months</span></div>`
+        + rows.map(r => `<div class="compare" style="--mark:${r.c}">
+          <strong>${r.name}</strong><span>${r.now}</span><span>${r.before}</span><b>${r.multiple}</b>
+          <div class="track">${guides(false)}${r.ratio > 0 ? `<i style="left:${Math.min(pos(1),pos(r.ratio))}%;width:${Math.abs(pos(1)-pos(r.ratio))}%"></i><b style="left:${pos(r.ratio)}%"></b>` : ''}</div>
+          ${spark(r)}<small>${r.note}</small></div>`).join('');
+      host.querySelectorAll('svg').forEach((graph,j) => {
+        graph.onpointermove = graph.onpointerdown = event => {
+          const box = graph.getBoundingClientRect();
+          const i = Math.max(0,Math.min(dates.length-1,Math.round((event.clientX-box.left)/box.width*(dates.length-1))));
+          showTip(event,dates[i]+'\n'+rows[j].name+': '+fmt(rows[j].history[i]));
+        };
+        graph.onpointerleave = clearTip;
+      });
+    }
+    toggle.onclick = () => { asTable = !asTable; draw(); };
+    draw();
+  }
+  comparison();
+
+  function scaleControl(selector, redraw) {
+    const host = $(selector);
+    host.innerHTML = 'Scale: ' + ['linear','log','vs a year earlier'].map((name,i) =>
+      `<button aria-pressed="${i === 0}">${name}</button>`).join(' | ')
+      + '<div hidden>Ratios start in 2023; earlier months compare against years when data coverage was still growing.</div>';
+    const buttons = host.querySelectorAll('button');
+    let mode = 'linear';
+    buttons.forEach((button,i) => button.onclick = () => {
+      mode = ['linear','log','year'][i];
+      host.querySelector('div').hidden = mode !== 'year';
+      buttons.forEach(b => b.setAttribute('aria-pressed', b === button));
+      clearTip();
+      redraw();
+    });
+    return () => mode;
+  }
+  const harmScale = scaleControl('#harm-scale', renderMonthly);
+  const trendScale = scaleControl('#trend-scale', trends);
+  function transform(values, mode) {
+    if (mode === 'year') return values.map((v,i) => D.months[i] < '2023-01' ? null : divide(v,values[previous[i]]));
+    if (mode === 'log') return values.map(v => v > 0 ? v : null);
+    return values;
+  }
+  function axis(values,mode,left,right,high,bottom) {
+    const log = mode === 'log', year = mode === 'year';
+    const max = Math.max(1,...values.filter(Number.isFinite));
+    const magnitude = 10 ** Math.floor(Math.log10(max));
+    const first = Math.floor(Math.log10(Math.min(max,...values.filter(v => v > 0))));
+    const last = Math.max(first+1,Math.ceil(Math.log10(max)));
+    const upper = log ? 10**last : Math.ceil(max/magnitude)*magnitude;
+    const y = v => bottom-(bottom-high)*(log ? (Math.log10(v)-first)/(last-first) : v/upper);
+    const ticks = log ? Array.from({length:last-first+1},(_,i) => 10**(first+i)) : [0,upper/2,upper];
+    const compact = new Intl.NumberFormat('en-US', {notation:'compact',maximumSignificantDigits:2});
+    const grid = ticks.filter(v => !year || Math.abs(y(v)-y(1)) > 13).map(v =>
+      line(left,y(v),right,y(v))+label(left-5,y(v)+4,compact.format(v)+(year ? 'x' : ''),'end')).join('');
+    const reference = year ? line(left,y(1),right,y(1),'var(--ink)','stroke-dasharray="4 3"')
+      + label(left-5,y(1)+4,'1x','end') : '';
+    const format = v => fmt(v) + (year && v != null ? 'x' : '');
+    return {y,grid,reference,format};
+  }
+
   let sectorMode = false;
   function barPath(left, right, base, end, radius) {
     return `M${left} ${base} V${end+radius} Q${left} ${end} ${left+radius} ${end} H${right-radius} Q${right} ${end} ${right} ${end+radius} V${base} Z`;
@@ -86,30 +197,33 @@ function dashboard(D) {
         const left = x(i) - width / 2;
         const radius = j === visible.length - 1 ? Math.min(4, width / 2, base - end) : 0;
         const path = barPath(left, left + width, base, end, radius);
-        return `<path d="${path}" fill="${entry.c}" opacity="${i === n-1 ? .45 : 1}"/>`;
+        return `<path d="${path}" fill="${entry.c}" opacity="${months[i] === D.partial_month ? .45 : 1}"/>`;
       }).join('');
     }).join('');
   }
 
-  function seriesLine(entry, x, y) {
-    let path = '', partial = '', connected = false;
+  function seriesLine(entry, x, y, dates = months) {
+    let path = '', partial = '', dots = '', connected = false;
     entry.values.forEach((value, i) => {
       if (value == null) {
         connected = false;
         return;
       }
-      if (i === n-1) {
+      if (dates[i] === D.partial_month) {
         if (connected) {
           partial = line(x(i-1), y(entry.values[i-1]), x(i), y(value), entry.c, `stroke-width="2" opacity=".45" ${entry.dash ? 'stroke-dasharray="4 4"' : ''}`);
         }
         partial += `<circle cx="${x(i)}" cy="${y(value)}" r="3" fill="var(--bg)" stroke="${entry.c}"/>`;
       } else {
+        if (!connected && entry.values[i+1] == null) {
+          dots += `<circle cx="${x(i)}" cy="${y(value)}" r="2" fill="${entry.c}"/>`;
+        }
         path += `${connected ? 'L' : 'M'}${x(i)} ${y(value)} `;
         connected = true;
       }
     });
     const dash = entry.dash ? 'stroke-dasharray="4 4"' : '';
-    return `<path d="${path}" fill="none" stroke="${entry.c}" stroke-width="2" ${dash}/>${partial}`;
+    return `<path d="${path}" fill="none" stroke="${entry.c}" stroke-width="2" ${dash}/>${dots}${partial}`;
   }
 
   function milestoneLines(x, high, bottom, top) {
@@ -121,9 +235,16 @@ function dashboard(D) {
     }).join('');
   }
 
-  function monthly(host, title, entries, {stack = false, trend = false, top = false} = {}) {
+  function monthly(host, title, source, {stack = false, top = false} = {}) {
+    const mode = harmScale();
+    const scaled = e => ({...e, values:cut(transform(e.raw,mode))});
+    if (mode !== 'linear' && stack) {
+      source = [{...(top ? ransomware : ai),dash:true},...source];
+      stack = false;
+    }
+    const entries = source.map(scaled);
     const width = Math.max(270, Math.floor(host.clientWidth));
-    const height = trend ? 270 : top ? 225 : 155;
+    const height = top ? 225 : 155;
     const left = 39, right = 64, bottom = height - 23, high = top ? 62 : 14;
     const step = (width - left - right) / n;
     const x = i => left + (i + .5) * step;
@@ -131,21 +252,8 @@ function dashboard(D) {
       ? months.map((_, i) => entries.every(e => e.values[i] == null) ? null : sum(entries.map(e => e.values[i])))
       : entries.flatMap(e => e.values);
     const observed = values.filter(Number.isFinite);
-    const max = Math.max(1, ...observed);
-    const magnitude = 10 ** Math.floor(Math.log10(max));
-    const lowerPower = trend ? Math.floor(Math.log10(Math.min(50, ...observed.filter(v => v > 0)))) : 0;
-    const upperPower = trend ? Math.ceil(Math.log10(Math.max(200, max))) : 0;
-    const lower = trend ? 10 ** lowerPower : 0;
-    const upper = trend ? 10 ** upperPower : Math.ceil(max / magnitude) * magnitude;
-    const y = value => {
-      const fraction = trend ? Math.log(value/lower) / Math.log(upper/lower) : value/upper;
-      return bottom - (bottom - high) * fraction;
-    };
-    const ticks = trend
-      ? Array.from({length:upperPower-lowerPower+1}, (_, i) => 10 ** (lowerPower+i))
-      : [0, upper/2, upper];
-    const axisFormat = new Intl.NumberFormat('en-US', {notation:'compact', maximumSignificantDigits:2});
-    let body = ticks.map(v => line(left, y(v), width-right, y(v)) + label(left-5, y(v)+4, axisFormat.format(v), 'end')).join('');
+    const {y,grid,reference,format} = axis(observed,mode,left,width-right,high,bottom);
+    let body = grid;
     months.forEach((month, i) => {
       const year = month.slice(0,4);
       if (month.endsWith('-01') && (width > 500 || Number(year) % 2 === 1)) {
@@ -157,24 +265,26 @@ function dashboard(D) {
       body += `<rect x="${left}" y="${high}" width="${x(end)-step/2-left}" height="${bottom-high}" fill="var(--other)" opacity=".12"/>`;
       body += label(left+4, high+12, 'coverage still growing');
     }
-    if (!trend) body += milestoneLines(x, high, bottom, top);
+    body += milestoneLines(x, high, bottom, top);
     body += stack ? stackedBars(entries, x, y, step) : entries.map(e => seriesLine(e, x, y)).join('');
-    if (!trend && entries.length === 1 && entries[0].values[n-2] != null) {
-      const endValue = entries[0].values[n-2];
-      body += label(x(n-2)+6, Math.min(bottom-2, Math.max(high+12, y(endValue)+4)), fmt(endValue));
+    body += reference;
+    const last = endComplete-1;
+    if (entries.length === 1 && entries[0].values[last] != null) {
+      const endValue = entries[0].values[last];
+      body += label(x(last)+6, Math.min(bottom-2, Math.max(high+12, y(endValue)+4)), format(endValue));
     }
-    if (entries[0] === kev && !trend) {
-      const initial = months.indexOf(S.kev_initial_load);
-      if (initial >= 0 && kev.values[initial] != null) {
-        body += label(x(initial)+5, Math.max(high+10, y(kev.values[initial])-8), 'Initial catalog load');
-      }
+    const initial = months.indexOf(S.kev_initial_load);
+    if (source[0] === kev && entries[0].values[initial] != null) {
+      body += label(x(initial)+5, Math.max(high+10, y(entries[0].values[initial])-8), 'Initial catalog load');
     }
     if (!observed.length) body += label(width/2, (bottom+high)/2, 'No observations in this window', 'middle');
     body += line(0, high, 0, bottom, 'var(--ink)', 'class="cross" visibility="hidden"');
 
     const selector = top ? '<label>View<select id="sector"><option>Total</option><option>By sector</option></select></label>' : '';
-    const rowTitle = i => months[i] + (i === n-1 ? ' (partial)' : '');
-    const rows = months.map((_, i) => [rowTitle(i), ...entries.map(e => fmt(e.values[i]))]);
+    const rowTitle = i => months[i] + (months[i] === D.partial_month ? ' (partial)' : '');
+    // A zero has no log position, but is still a known count.
+    const display = (e,i) => format(mode === 'log' ? e.raw[D.months.length-n+i] : e.values[i]);
+    const rows = months.map((_, i) => [rowTitle(i), ...entries.map(e => display(e,i))]);
     host.innerHTML = `<div class="heading"><h3>${title}</h3>${selector}</div>`
       + (entries.length > 1 ? legend(entries) : '')
       + svg(width, height, body, title) + numbers(['Month', ...entries.map(e => e.name)], rows);
@@ -186,21 +296,21 @@ function dashboard(D) {
       };
     }
     const graph = host.querySelector('svg');
+    const list = [ransomware, ...(sectorMode ? sectors : []), cves, kev, linked, ai, ...autonomy].map(scaled);
     function inspect(event) {
       const bounds = graph.getBoundingClientRect();
       const position = (event.clientX - bounds.left) * width / bounds.width;
       const i = Math.min(n-1, Math.max(0, Math.floor((position-left)/step)));
-      const targets = trend ? [graph] : document.querySelectorAll('#harm svg');
+      const targets = document.querySelectorAll('#harm svg');
       targets.forEach(target => {
         const cross = target.querySelector('.cross');
         cross.setAttribute('x1', x(i));
         cross.setAttribute('x2', x(i));
         cross.setAttribute('visibility', 'visible');
       });
-      const list = trend ? entries : [ransomware, ...(sectorMode ? sectors : []), cves, kev, linked, ai, ...autonomy];
-      const message = [rowTitle(i), ...list.map(e => `${e.name}: ${fmt(e.values[i])}`)];
+      const message = [rowTitle(i), ...list.map(e => `${e.name}: ${display(e,i)}`)];
       message.push(...marks.filter(m => m.i === i).map(m => m.title));
-      if (months[i] === '2021-11') message.push('KEV initial catalog load');
+      if (months[i] === S.kev_initial_load) message.push('KEV initial catalog load');
       showTip(event, message.join('\n'));
     }
     graph.onpointermove = graph.onpointerdown = inspect;
@@ -219,44 +329,37 @@ function dashboard(D) {
   }
 
   function trends() {
-    const host = $('#trend'), dates = D.months.slice(0, -1);
-    const values = S.cves.slice(0, -1);
-    const fit = regression(values, '2019-01', '2022-11', dates);
+    const mode = trendScale();
+    const host = $('#trend'), dates = D.months.slice(0, D.months.length-n+endComplete);
+    const counts = S.cves.slice(0,dates.length);
+    const fit = regression(counts, '2019-01', '2022-11', dates);
+    const values = transform(counts,mode);
+    const projected = transform(dates.map((_,i) => fit ? fit.at(i) : null),mode);
     const width = Math.max(270, host.clientWidth), height = 290;
     const left = 44, right = 18, high = 48, bottom = height-54;
     const x = i => left + i*(width-left-right)/(dates.length-1);
-    const positive = values.filter(v => v > 0);
-    const lower = Math.max(1, Math.min(...positive)*.8);
-    const upper = Math.max(...positive)*1.2;
-    const y = v => bottom-(bottom-high)*Math.log(v/lower)/Math.log(upper/lower);
+    const {y,grid,reference,format} = axis([...values,...projected],mode,left,width-right,high,bottom);
     let body = `<defs><clipPath id="cve-trend-clip"><rect x="${left}" y="${high}" width="${width-left-right}" height="${bottom-high}"/></clipPath></defs>`;
-    for (const tick of [500,1000,2000,5000,10000,20000,30000,50000,100000]) {
-      if (tick >= lower && tick <= upper) body += line(left,y(tick),width-right,y(tick))+label(left-5,y(tick)+4,fmt(tick),'end');
-    }
+    body += grid + reference;
     dates.forEach((date,i) => {
       if (date.endsWith('-01') && (width > 500 || Number(date.slice(0,4))%2 === 1)) body += label(x(i),bottom+18,date.slice(0,4),'middle');
     });
-    let path = '', connected = false;
-    values.forEach((value,i) => {
-      if (!(value > 0)) { connected = false; return; }
-      path += `${connected ? 'L' : 'M'}${x(i)} ${y(value)} `;
-      connected = true;
-    });
-    const projection = fit ? dates.map((_,i) => `${i ? 'L' : 'M'}${x(i)} ${y(fit.at(i))}`).join(' ') : '';
-    body += `<g clip-path="url(#cve-trend-clip)"><path d="${path}" fill="none" stroke="${color(2)}" stroke-width="2"/><path d="${projection}" fill="none" stroke="${color(2)}" stroke-width="2" stroke-dasharray="4 4"/></g>`;
+    body += `<g clip-path="url(#cve-trend-clip)">`
+      + seriesLine({values,c:color(2)},x,y,dates)
+      + seriesLine({values:projected,c:color(2),dash:true},x,y,dates) + '</g>';
     const last = dates.length-1;
     if (values[last] != null) {
       body += `<rect x="0" y="0" width="${width}" height="41" fill="var(--bg)"/>`;
-      body += label(width-right,15,`${dates[last]}: ${fmt(values[last])}`,'end');
-      if (fit) body += label(width-right,32,`${fmt(values[last]/fit.at(last))}x the projected count`,'end');
+      body += label(width-right,15,`${dates[last]}: ${format(values[last])}`,'end');
+      if (fit && mode !== 'year') body += label(width-right,32,`${fmt(values[last]/fit.at(last))}x the projected count`,'end');
     }
-    host.innerHTML = '<h3>New CVEs per month (log scale)</h3>' + svg(width,height,body,'New CVEs and pre-2023 trend')
-      + numbers(['Month','New CVEs','Pre-2023 trend'], dates.map((date,i) => [date,fmt(values[i]),fit ? fmt(fit.at(i)) : '-']));
+    host.innerHTML = '<h3>New CVEs per month</h3>' + svg(width,height,body,'New CVEs and pre-2023 trend')
+      + numbers(['Month','New CVEs','Pre-2023 trend'], dates.map((date,i) => [date,format(values[i]),format(projected[i])]));
     const graph = host.querySelector('svg');
     graph.onpointermove = graph.onpointerdown = event => {
       const bounds = graph.getBoundingClientRect();
       const i = Math.max(0,Math.min(last,Math.round(((event.clientX-bounds.left)*width/bounds.width-left)/(width-left-right)*last)));
-      showTip(event,`${dates[i]}\nNew CVEs: ${fmt(values[i])}\nPre-2023 trend: ${fit ? fmt(fit.at(i)) : 'Unavailable'}`);
+      showTip(event,`${dates[i]}\nNew CVEs: ${format(values[i])}\nPre-2023 trend: ${format(projected[i])}`);
     };
     graph.onpointerleave = event => { if (event.pointerType === 'mouse') clearTip(); };
     function annual(series, year) {
@@ -543,11 +646,16 @@ function dashboard(D) {
     const growth = [...data.context,{name:'$100M+ incidents',baseline:middle.period,
       before:middle.all.rate,after:late.all.rate,unit:'count',multiple:ratios.all[0],ci:ratios.all.slice(1)}];
     const types = Object.keys(early.types);
+    document.querySelectorAll('[data-event-count]').forEach(el => el.textContent = fmt(events.length));
+    const documented = events.filter(e => e.year === 2026).length;
+    // Fallback from the 2026 estimate in data/catalogue.json (nowcast).
+    const expected = nowcast.find(row => row.year === 2026)?.expected ?? 13.3;
     const stats = [
       [events.length,'events'],
       [[early.all.rate,middle.all.rate,late.all.rate.toFixed(1)].join(' → '),'a year (2015-18, 2019-22, 2023-24)'],
       [recent.all.rate,'a year so far in 2025-26 (provisional)'],
-      [data.aiCount,'with any documented AI role']
+      [data.aiCount,'with any documented AI role'],
+      ['2026 so far:',`${fmt(documented)} documented, about ${Math.round(expected)} expected eventually`]
     ];
     $('#loss-stats').innerHTML = stats.map(([value,title],i) =>
       `<div class="tile" style="--mark:${color(i+1)}"><strong>${value}</strong>${title}</div>`).join('');
@@ -765,13 +873,17 @@ function dashboard(D) {
   };
   $('#filters').oninput = ledger;
 
-  function renderCharts() {
+  function renderMonthly() {
     $('#harm').innerHTML = '<div class="chart"></div>'.repeat(4);
     const hosts = $('#harm').children;
     monthly(hosts[0], ransomware.name, sectorMode ? sectors : [ransomware], {top:true, stack:sectorMode});
     monthly(hosts[1], cves.name, [cves]);
     monthly(hosts[2], kev.name, [kev,linked]);
     monthly(hosts[3], ai.name, autonomy, {stack:true});
+  }
+
+  function renderCharts() {
+    renderMonthly();
     trends();
     cost();
     drawCatalogue?.();

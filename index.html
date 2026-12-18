@@ -12,19 +12,53 @@
     <main>
       <header>
         <h1>Is AI changing how much harm cyber attacks do?</h1>
-        <p id="subtitle">Monthly counts of ransomware claims, new CVEs, known exploited vulnerabilities and reported AI-enabled attacks.</p>
+        <p id="subtitle">Leading indicators of cyber harm rose sharply in late 2026: more known flaws, more confirmed exploitation, more reported AI-enabled attacks. Losses take months to show up in public figures, so the loss data below cannot yet say whether harm followed. This page shows both, and says how much weight each can bear.</p>
         <p class="callout">These series measure reported incidents, vulnerability disclosures and documented AI use. On their own they can't establish how much cyber harm AI has caused.</p>
         <p id="snapshot"></p>
-        <div id="stats"></div>
       </header>
+      <section id="recent">
+        <div class="heading">
+          <h2>The last 90 days</h2>
+          <button id="recent-toggle" aria-controls="comparison">Show as table</button>
+        </div>
+        <p id="window"></p>
+        <div id="comparison"></div>
+      </section>
       <section>
         <h2>Reported incidents and vulnerabilities</h2>
         <p>Monthly counts since January 2021. Tap or hover to compare a month across charts. Faded marks show the partial month.</p>
+        <div id="stats"></div>
+        <div class="scale" id="harm-scale"></div>
         <div id="harm"></div>
+      </section>
+      <section id="catalogue">
+        <h2>Big losses: what a catalogue of $100M+ attacks shows</h2>
+        <p>This covers incidents through 2026, but recent months are incomplete: non-crypto losses take a median of five months to reach $100M in public figures.</p>
+        <p>We built a catalogue of every malicious cyber incident we could document that cost one organisation at least $100 million (in 2026 dollars), from 2015 to 2026: <span data-event-count></span> events, each with a source. Then we asked what it shows. Through 2024 the answer was surprising: attacks and vulnerabilities grew fast, but losses this large did not. 2025 looks different.</p>
+        <div id="loss-stats"></div>
+        <div id="chapters"></div>
+        <article class="limits">
+          <h3>9. What this can't tell you</h3>
+          <ul class="notes">
+            <li>We count documented incidents found by our searches. Others may be missing.</li>
+            <li>We could not certify coverage of recent periods. Estimates of the lower bound range from 77% to 89%.</li>
+            <li>About a third of 2019-24 cases have an unresolved near-miss. The comparisons hold even under the worst allocation of those cases.</li>
+            <li>2025-26 figures are provisional and have had less review.</li>
+            <li>Nothing here shows cause.</li>
+          </ul>
+          <p><a href="data/main_series.csv" download>Download the data (CSV)</a> · <a href="CATALOGUE.md">Release notes</a></p>
+        </article>
+        <div id="explorer" tabindex="-1">
+          <h3>Explore all <span data-event-count></span> events</h3>
+          <div id="loss-filters" class="filters"></div>
+          <p id="loss-count" aria-live="polite"></p>
+          <div id="loss-events" class="scroll"></div>
+        </div>
       </section>
       <section>
         <h2>How do CVE counts compare with the earlier trend?</h2>
-        <p>Monthly CVE counts since January 2019 on a log scale. The dashed line extends the January 2019 to November 2022 log-linear trend.</p>
+        <p>Monthly CVE counts since January 2019. The dashed line extends the January 2019 to November 2022 log-linear trend.</p>
+        <div class="scale" id="trend-scale"></div>
         <div class="trend">
           <div id="trend"></div>
           <aside>
@@ -42,29 +76,6 @@
         <p>Annual losses reported to the FBI Internet Crime Complaint Center, in billions of US dollars.</p>
         <div id="cost"></div>
         <p>Self-reported complaints submitted to the FBI's IC3, including some from outside the US. AI-related losses are those in complaints that mention AI, first reported in 2025. They aren't an estimate of losses caused by AI.</p>
-      </section>
-      <section id="catalogue">
-        <h2>Big losses: what a catalogue of $100M+ attacks shows</h2>
-        <p>We built a catalogue of every malicious cyber incident we could document that cost one organisation at least $100 million (in 2026 dollars), from 2015 to 2026: 88 events, each with a source. Then we asked what it shows. Through 2024 the answer was surprising: attacks and vulnerabilities grew fast, but losses this large did not. 2025 looks different.</p>
-        <div id="loss-stats"></div>
-        <div id="chapters"></div>
-        <article class="limits">
-          <h3>9. What this can't tell you</h3>
-          <ul class="notes">
-            <li>We count documented incidents found by our searches. Others may be missing.</li>
-            <li>We could not certify coverage of recent periods. Estimates of the lower bound range from 77% to 89%.</li>
-            <li>About a third of 2019-24 cases have an unresolved near-miss. The comparisons hold even under the worst allocation of those cases.</li>
-            <li>2025-26 figures are provisional and have had less review.</li>
-            <li>Nothing here shows cause.</li>
-          </ul>
-          <p><a href="data/main_series.csv" download>Download the data (CSV)</a> · <a href="CATALOGUE.md">Release notes</a></p>
-        </article>
-        <div id="explorer" tabindex="-1">
-          <h3>Explore all 88 events</h3>
-          <div id="loss-filters" class="filters"></div>
-          <p id="loss-count" aria-live="polite"></p>
-          <div id="loss-events" class="scroll"></div>
-        </div>
       </section>
       <section>
         <h2>Reported AI-enabled attacks (incl. suspected)</h2>
