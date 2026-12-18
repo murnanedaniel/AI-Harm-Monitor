@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+    <title>Is AI changing how much harm cyber attacks do?</title>
+    <link rel="stylesheet" href="style.css">
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Is AI changing how much harm cyber attacks do?</h1>
+        <p id="subtitle">Monthly counts of ransomware claims, new CVEs, known exploited vulnerabilities and reported AI-enabled attacks.</p>
+        <p class="callout">These series measure reported incidents, vulnerability disclosures and documented AI use. On their own they can't establish how much cyber harm AI has caused.</p>
+        <p id="snapshot"></p>
+        <div id="stats"></div>
+      </header>
+      <section>
+        <h2>Reported incidents and vulnerabilities</h2>
+        <p>Monthly counts since January 2021. Tap or hover to compare a month across charts. Faded marks show the partial month.</p>
+        <div id="harm"></div>
+      </section>
+      <section>
+        <h2>How do CVE counts compare with the earlier trend?</h2>
+        <p>Monthly CVE counts since January 2019 on a log scale. The dashed line extends the January 2019 to November 2022 log-linear trend.</p>
+        <div class="trend">
+          <div id="trend"></div>
+          <aside>
+            <h3>Year on year, January to November</h3>
+            <div id="rates" class="scroll"></div>
+          </aside>
+        </div>
+        <p>Only CVEs have enough history before ChatGPT to fit a trend. Ransomware.live coverage was still growing in 2021 and KEV began in November 2021, so for those we show plain year-on-year changes. A break in trend is consistent with AI having an effect, but doesn't prove it.</p>
+        <h3>Who is issuing the new CVEs?</h3>
+        <div id="issuers" class="scroll"></div>
+        <p id="issuer-method"></p>
+      </section>
+      <section>
+        <h2>What it costs</h2>
+        <p>Annual losses reported to the FBI Internet Crime Complaint Center, in billions of US dollars.</p>
+        <div id="cost"></div>
+        <p>Self-reported complaints submitted to the FBI's IC3, including some from outside the US. AI-related losses are those in complaints that mention AI, first reported in 2025. They aren't an estimate of losses caused by AI.</p>
+      </section>
+      <section>
+        <h2>Reported AI-enabled attacks (incl. suspected)</h2>
+        <div id="filters"></div>
+        <p>Filters apply to the roles chart and incident ledger only.</p>
+        <div id="roles"></div>
+        <h3 id="count"></h3>
+        <div id="ledger" class="scroll"></div>
+      </section>
+      <section>
+        <h2>What this can and can't tell you</h2>
+        <ul class="notes">
+          <li>Leak-site counts are extortion claims posted by ransomware gangs, not confirmed incidents. Claims are deduplicated victim name and group pairs. One organisation hit by two groups counts twice. Victims who pay quickly may never appear, and ransomware.live has added more groups over time, so part of the rise is better coverage.</li>
+          <li>CVE volume measures how many vulnerabilities get catalogued. It moves with disclosure policy, processing backlogs and the number of organisations issuing CVEs, as well as with how many bugs get found. The 2026 rise is spread across many issuers (see the issuer table), which makes a single paperwork change an unlikely explanation, but it doesn't tell us who found the bugs or how.</li>
+          <li>KEV is CISA's curated list of vulnerabilities known to be exploited. It's a sample, not a census.</li>
+          <li>The AI-incident log only contains attacks where someone publicly documented AI use. Most AI use by attackers will never be attributed, so treat it as an undercount of AI use, though it also includes some suspected cases that may be wrong. Reporting favours recent, high-profile cases.</li>
+          <li>Lining up a trend break with an AI release is a coincidence in time. It's evidence worth looking at, not proof that AI caused it.</li>
+        </ul>
+      </section>
+      <section>
+        <h2>AI safety and agent incidents</h2>
+        <p>This page’s AI incident ledger covers attacks only. These trackers also cover AI safety failures and incidents involving agents.</p>
+        <ul class="notes">
+          <li><a href="https://oecd.ai/en/incidents">OECD AI Incidents and Hazards Monitor</a> tracks about 20,000 media-reported incidents.</li>
+          <li>The <a href="https://incidentdatabase.ai/">AI Incident Database</a> and <a href="https://airisk.mit.edu/ai-incident-tracker">MIT AI Incident Tracker</a> provide curated incidents and classifications by risk domain and cause.</li>
+          <li>The <a href="https://air.enkryptai.com/">Enkrypt Agent Incident Registry</a> covers about 650 agent incidents, including safety failures, coded for realised harm.</li>
+          <li><a href="https://owasp-agentic-ai-security-incidents.lovable.app/">OWASP Agentic AI Security Incidents Tracker</a></li>
+        </ul>
+      </section>
+      <section>
+        <h2>Other places to look</h2>
+        <ul class="notes">
+          <li><a href="https://www.ransomware.live/stats">Ransomware.live</a> tracks leak-site victims live.</li>
+          <li><a href="https://eurepoc.eu/database/">EuRepoC Cyber Incident Dashboard</a> codes over 4,000 politically relevant incidents.</li>
+          <li><a href="https://www.csis.org/programs/strategic-technologies-program/significant-cyber-incidents">CSIS Significant Cyber Incidents</a>
+          </li>
+          <li><a href="https://www.cfr.org/cyber-operations/">CFR Cyber Operations Tracker</a> tracks state-sponsored operations.</li>
+          <li><a href="https://hackingincidents.ai/">Hacking Incidents</a> codes confidence and autonomy for the cases above.</li>
+          <li><a href="https://aithreatwatch.org/">AI Threat Watch</a> and <a href="https://www.saliencecyber.ai/resources/threat-ledger">Salience Threat Ledger</a> use different inclusion rules.</li>
+          <li><a href="https://threatmap.checkpoint.com/">Check Point</a>, <a href="https://cybermap.kaspersky.com/">Kaspersky</a> and <a href="https://horizon.netscout.com/">NETSCOUT</a> show live sensor telemetry. Their maps have limited value for comparing trends.</li>
+        </ul>
+      </section>
+      <footer>
+        <h2>Sources and refresh dates</h2>
+        <div id="sources"></div>
+        <p>AI incident data: <a href="https://hackingincidents.ai/">hackingincidents.ai</a> by Daniel Miessler, MIT License.</p>
+      </footer>
+    </main>
+    <div id="tip" hidden></div>
+  </body>
+</html>
