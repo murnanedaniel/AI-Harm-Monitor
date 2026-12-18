@@ -43,9 +43,32 @@
         <div id="cost"></div>
         <p>Self-reported complaints submitted to the FBI's IC3, including some from outside the US. AI-related losses are those in complaints that mention AI, first reported in 2025. They aren't an estimate of losses caused by AI.</p>
       </section>
+      <section id="catalogue">
+        <h2>Big losses: what a catalogue of $100M+ attacks shows</h2>
+        <p>We built a catalogue of every malicious cyber incident we could document that cost one organisation at least $100 million (in 2026 dollars), from 2015 to 2026: 88 events, each with a source. Then we asked what it shows. Through 2024 the answer was surprising: attacks and vulnerabilities grew fast, but losses this large did not. 2025 looks different.</p>
+        <div id="loss-stats"></div>
+        <div id="chapters"></div>
+        <article class="limits">
+          <h3>9. What this can't tell you</h3>
+          <ul class="notes">
+            <li>We count documented incidents found by our searches. Others may be missing.</li>
+            <li>We could not certify coverage of recent periods. Estimates of the lower bound range from 77% to 89%.</li>
+            <li>About a third of 2019-24 cases have an unresolved near-miss. The comparisons hold even under the worst allocation of those cases.</li>
+            <li>2025-26 figures are provisional and have had less review.</li>
+            <li>Nothing here shows cause.</li>
+          </ul>
+          <p><a href="data/main_series.csv" download>Download the data (CSV)</a> · <a href="CATALOGUE.md">Release notes</a></p>
+        </article>
+        <div id="explorer" tabindex="-1">
+          <h3>Explore all 88 events</h3>
+          <div id="loss-filters" class="filters"></div>
+          <p id="loss-count" aria-live="polite"></p>
+          <div id="loss-events" class="scroll"></div>
+        </div>
+      </section>
       <section>
         <h2>Reported AI-enabled attacks (incl. suspected)</h2>
-        <div id="filters"></div>
+        <div id="filters" class="filters"></div>
         <p>Filters apply to the roles chart and incident ledger only.</p>
         <div id="roles"></div>
         <h3 id="count"></h3>

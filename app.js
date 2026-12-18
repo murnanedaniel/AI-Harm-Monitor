@@ -30,7 +30,7 @@ function dashboard(D) {
   }
   const numbers = (heads,rows) => `<details><summary>Show as table</summary><div class="scroll">${table(heads,rows)}</div></details>`;
   const legend = entries => `<div class="legend">${entries.map(e => `<span class="${e.dash ? 'dashed' : ''}" style="--mark:${e.c}">${esc(e.name)}</span>`).join('')}</div>`;
-  const link = (url,title) => /^https?:\/\//i.test(url) ? `<a href="${esc(url)}">${esc(title)}</a>` : esc(title);
+  const link = (url,title) => /^https?:\/\//i.test(url) ? `<a href="${esc(url)}" rel="noopener">${esc(title)}</a>` : esc(title);
   $('#snapshot').textContent = 'Data snapshot: ' + D.fetched_at.slice(0,10);
   const recentMonths = new Set(months.slice(-13,-1));
   const recentCases = D.incidents.filter(item => recentMonths.has(item.date.slice(0,7)));
@@ -65,7 +65,7 @@ function dashboard(D) {
   }
   window.addEventListener('scroll', event => { if (event.target !== tip) clearTip(); }, true);
   document.addEventListener('keydown', event => { if (event.key === 'Escape') clearTip(); });
-  document.addEventListener('pointerdown', event => { if (!event.target.closest('#harm svg, #trend svg, [data-role], [data-year], #tip')) clearTip(); });
+  document.addEventListener('pointerdown', event => { if (!event.target.closest('#harm svg, #trend svg, [data-role], [data-year], [data-loss], #tip')) clearTip(); });
   const line = (x1,y1,x2,y2,stroke='var(--grid)',more='') => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${stroke}" ${more}/>`;
   const label = (x,y,text,anchor='start') => `<text x="${x}" y="${y}" text-anchor="${anchor}">${esc(text)}</text>`;
   const svg = (width,height,body,title) => `<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(title)}">${body}</svg>`;
@@ -312,13 +312,371 @@ function dashboard(D) {
       group.onpointerleave = event => { if (event.pointerType === 'mouse') clearTip(); };
     });
   }
-  const filterKeys = ['confidence','autonomy','actor_type'];
-  const filterLabels = ['Confidence','Autonomy','Actor type'];
-  $('#filters').innerHTML = filterKeys.map((key,i) => {
-    const values = [...new Set(D.incidents.map(item => item[key]))].sort();
-    const options = values.map(value => `<option>${esc(value)}</option>`).join('');
-    return `<label>${filterLabels[i]}<select id="${key}"><option value="">All</option>${options}</select></label>`;
-  }).join('') + '<label>Search<input id="search" type="search" placeholder="Search incidents"></label>';
+  function sortHeaders(columns, sortKey, direction) {
+    return Object.entries(columns).map(([key,title]) => {
+      const current = sortKey === key;
+      const order = current ? (direction === 1 ? 'ascending' : 'descending') : 'none';
+      const arrow = current ? (direction === 1 ? '↑' : '↓') : '↕';
+      return `<th aria-sort="${order}"><button data-sort="${key}">${title} ${arrow}</button></th>`;
+    }).join('');
+  }
+
+  function filters(items, fields, prefix) {
+    return Object.entries(fields).map(([key,title]) => {
+      const values = [...new Set(items.map(item => item[key]))].sort();
+      const options = values.map(value => `<option>${esc(value)}</option>`).join('');
+      return `<label>${title}<select id="${prefix + key}"><option value="">All</option>${options}</select></label>`;
+    }).join('') + `<label>Search<input id="${prefix}search" type="search" placeholder="Search incidents"></label>`;
+  }
+
+  const plain = value => value.replaceAll('_',' ').replace(/^./, c => c.toUpperCase());
+  const periodName = p => p.period + (p.provisional ? ' (provisional)' : '');
+  const range = (values, digits=2) => values.map(v => v.toFixed(digits)).join(' to ');
+  const metric = m => `${m.count} (${fmt(m.rate)}/yr)`;
+  const mark = (message, shape) => `<g data-loss="${esc(message)}">${shape}</g>`;
+  const ink = 'var(--ink)';
+  const dot = (x,y,r,c) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
+  const keys = names => legend(names.map((name,i) => ({name,c:color(i+1)})));
+
+  function lossTable(events) {
+    const items = events.map(e => ({...e, crypto:e.crypto ? 'Yes' : 'No',
+      ai:plain(e.ai), recovery:plain(e.recovery)}));
+    const fields = {period:'Period', crypto:'Crypto', type:'Type', region:'Region', ai:'AI'};
+    const columns = {name:'Incident', date:'Date', period:'Period', type:'Type', region:'Region',
+      best:'Loss ($M)', source:'Who states it', recovery:'Recovery', ai:'AI'};
+    const controls = $('#loss-filters'), host = $('#loss-events');
+    controls.innerHTML = filters(items, fields, 'loss-') + '<button>Clear filters</button>';
+    const special = {
+      period:['2019-24', e => ['2019-22','2023-24'].includes(e.period)],
+      region:['Outside the US', e => e.country !== 'US'],
+      ai:['Any documented role', e => e.ai !== 'None reported']
+    };
+    for (const [field,[name]] of Object.entries(special)) {
+      $('#loss-'+field).add(new Option(name,name));
+    }
+    let key = 'date', order = -1, thefts = false;
+    function render() {
+      const query = $('#loss-search').value.trim().toLowerCase();
+      const matches = items.filter(item => (!thefts || item.recovery !== 'Not applicable') &&
+        Object.keys(fields).every(field => {
+          const value = $('#loss-'+field).value;
+          return !value || item[field] === value || (value === special[field]?.[0] && special[field][1](item));
+        }) && Object.values(item).join(' ').toLowerCase().includes(query));
+      matches.sort((a,b) => order * (key === 'best' ? a.best-b.best : a[key].localeCompare(b[key])));
+      $('#loss-count').textContent = `${matches.length} of ${items.length} events${thefts ? ' · Thefts only' : ''}`;
+      const rows = matches.map(e => `<tr>${Object.keys(columns).map(k => {
+        if (k === 'name') return `<td>${link(e.url,e.name)}</td>`;
+        if (k === 'best') return `<td>${fmt(e.best/1e6)}</td>`;
+        return `<td>${esc(e[k])}${k === 'period' && e.provisional ? '<small>Provisional</small>' : ''}</td>`;
+      }).join('')}</tr>`).join('');
+      host.innerHTML = `<table><thead><tr>${sortHeaders(columns,key,order)}</tr></thead><tbody>${rows}</tbody></table>`;
+      host.scrollTop = 0;
+    }
+    function apply(selection, scroll) {
+      thefts = !!selection.thefts;
+      for (const field of Object.keys(fields)) $('#loss-'+field).value = selection[field] || '';
+      $('#loss-search').value = '';
+      render();
+      if (scroll) {
+        clearTip();
+        host.scrollLeft = 0;
+        $('#explorer').focus({preventScroll:true});
+        $('#explorer').scrollIntoView();
+      }
+    }
+    controls.querySelector('button').onclick = () => apply({});
+    controls.oninput = render;
+    host.onclick = event => {
+      const button = event.target.closest('[data-sort]');
+      if (!button) return;
+      order = key === button.dataset.sort ? -order : 1;
+      key = button.dataset.sort;
+      render();
+      if (event.detail === 0) host.querySelector(`[data-sort="${key}"]`).focus();
+    };
+    render();
+    return selection => apply(selection,true);
+  }
+
+  function lossPlot(host, groups, title, top, tick, draw) {
+    const width = Math.max(400,host.clientWidth), base = 247;
+    const step = (width-46)/groups.length;
+    const y = value => base - 210*value/top;
+    let body = label(2,14,title);
+    for (let i=0; i<=top; i+=tick) {
+      body += line(37,y(i),width,y(i)) + label(30,y(i)+4,i,'end');
+    }
+    groups.forEach((p,i) => {
+      const x = 37+(i+.5)*step;
+      body += draw(p,x,y,step) + label(x,base+17,p.period || p.year,'middle');
+      if (p.provisional || p.year) body += label(x,base+32,'provisional','middle');
+    });
+    return svg(width,base+38,body,title);
+  }
+
+  function lossBars(host, data, kind) {
+    const config = {
+      mix:[['Non-crypto','Crypto'],'Events per year',12,3],
+      location:[['US','Outside the US'],'Non-crypto events per year · 95% intervals',12,3],
+      forecast:[['Documented','Expected additions (hatched)'],'Events · 90% prediction intervals',24,6],
+      money:[['Stolen','Confirmed returned'],'Billions of 2026 US dollars',12,3]
+    };
+    const [names,title,top,tick] = config[kind];
+    const forecast = kind === 'forecast', stacked = forecast || kind === 'mix';
+    const groups = forecast ? data.nowcast.slice(0,2) : data.periods;
+    const plot = lossPlot(host,groups,title,top,tick,(p,x,y,step) => {
+      const metrics = kind === 'location' ? [p.us,p.outside] : [p.noncrypto,p.crypto];
+      const values = forecast ? [p.documented,p.expected-p.documented] :
+        kind === 'money' ? [p.stolen,p.returned] : metrics.map(m => m.rate);
+      let body = '';
+      values.forEach((v,j) => {
+        const hatched = forecast ? j === 1 : stacked && p.provisional;
+        const id = kind + (p.year || p.period) + '-' + j;
+        const c = color(j+1);
+        if (hatched) body += `<defs><pattern id="${id}" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)">
+          <rect width="6" height="6" fill="${c}" opacity=".28"/><path d="M0 0V6" stroke="${c}" stroke-width="4"/></pattern></defs>`;
+        const cx = stacked ? x : x+(j-.5)*Math.min(48,step*.43);
+        const half = stacked ? 14 : 10;
+        const bottom = stacked && j ? values[0] : 0;
+        const end = y(bottom+v);
+        const ci = forecast && j ? [p.low,p.high] : kind === 'location' ? metrics[j].ci : null;
+        const message = (forecast ? p.year+' · provisional' : periodName(p))+' · '+names[j]+'\n'
+          + (kind === 'money' ? '$'+fmt(v*1000)+'M' : forecast ? fmt(v)+' events' : metric(metrics[j]))
+          + (ci ? '\n'+(forecast ? 'Expected '+p.expected+' · 90% interval '+range(ci,0) : '95% interval '+range(ci)) : '');
+        let shape = `<rect x="${cx-half}" y="${end}" width="${half*2}" height="${Math.max(1,y(bottom)-end-(stacked && j ? 2 : 0))}"
+          fill="${hatched ? 'url(#'+id+')' : c}" opacity="${p.provisional && !stacked ? .55 : 1}"/>`;
+        if (ci) {
+          const wx = forecast ? cx+25 : cx;
+          shape += line(wx,y(ci[0]),wx,y(ci[1]),ink)
+            + ci.map(v => line(wx-4,y(v),wx+4,y(v),ink)).join('')
+            + line(wx,y(ci[0]),wx,y(ci[1]),'transparent','stroke-width="10"');
+        }
+        if (stacked) {
+          const left = forecast || !j;
+          shape += label(cx+(left ? -18 : 18), forecast && j ? end+3 : (end+y(bottom))/2+3,
+            fmt(forecast && j ? p.expected : v),left ? 'end' : 'start');
+        } else {
+          shape += label(cx,(ci ? y(ci[1]) : end)-6,fmt(v),'middle');
+        }
+        body += mark(message,shape);
+      });
+      return body;
+    });
+    host.innerHTML = keys(names) + plot;
+  }
+
+  function growthPlot(host, rows) {
+    const w = Math.max(host.clientWidth,350);
+    const x = v => 20+(w-75)*Math.log(v/.35)/Math.log(2.5/.35);
+    let body = '';
+    for (const v of [.5,1,1.5,2]) {
+      body += line(x(v),30,x(v),231,v === 1 ? ink : 'var(--grid)')
+        + label(x(v),250,v === 1 ? '1× unchanged' : v+'×','middle');
+    }
+    rows.forEach(({name,baseline,multiple,ci},i) => {
+      const y = 40+i*58, value = multiple.toFixed(2)+'×';
+      let shape = label(2,y-17,name+' · vs '+baseline);
+      if (ci) shape += line(x(ci[0]),y,x(ci[1]),y,ink)
+        + ci.map(v => line(x(v),y-5,x(v),y+5,ink)).join('')
+        + line(x(ci[0]),y,x(ci[1]),y,'transparent','stroke-width="12"');
+      body += mark(name+' · '+value+(ci ? '\n95% interval '+range(ci) : ''),
+        shape + dot(x(multiple),y,5,color(1)) + label(x(ci ? ci[1] : multiple)+9,y+4,value));
+    });
+    host.innerHTML = '<small>2023-24 annual average relative to baseline · log scale</small>'
+      + svg(w,260,body,'Growth multiples and catalogue 95% interval');
+  }
+
+  function lossStrip(host, data) {
+    const w = Math.max(350,host.clientWidth), step = (w-45)/4;
+    const y = v => 252-210*Math.log10(v/100)/2;
+    let body = label(2,14,'Best loss estimate · millions of 2026 US dollars · log scale');
+    for (const v of [100,250,500,1000,2500,5000,10000]) {
+      body += line(42,y(v),w,y(v)) + label(37,y(v)+4,fmt(v),'end');
+    }
+    data.periods.forEach((p,i) => {
+      const x = 42+(i+.5)*step, mid = y(p.median);
+      const points = data.events.filter(e => e.period === p.period).sort((a,b) => a.best-b.best);
+      const placed = [];
+      // Pack dots sideways only. Their height always represents the exact loss.
+      const radius = Math.min(3.5,step/30);
+      body += mark(periodName(p)+' · median $'+p.median.toFixed(1)+'M',
+        line(x-step*.46,mid,x+step*.46,mid,ink,'stroke-width="2"')
+        + label(x,30,'$'+p.median.toFixed(1)+'M','middle'));
+      for (const e of points) {
+        const cy = y(e.best/1e6);
+        let offset = 0;
+        while (placed.some(([dx,dy]) => Math.hypot(dx-offset,dy-cy) < 2*radius+.3)) {
+          offset = offset > 0 ? -offset : -offset+2*radius+.4;
+        }
+        placed.push([offset,cy]);
+        body += mark(e.name+'\n$'+fmt(e.best/1e6)+'M · '+periodName(p),
+          `<g opacity="${p.provisional ? .5 : 1}">${dot(x+offset,cy,radius,color(1))}</g>`);
+      }
+      body += label(x,271,p.period,'middle');
+      if (p.provisional) body += label(x,285,'provisional','middle');
+    });
+    host.innerHTML = legend([{name:'Event',c:color(1)},{name:'Median (values at top)',c:ink}])
+      + svg(w,292,body,'Individual losses and period medians');
+  }
+
+  function heatTable(host, periods, types, show) {
+    const peak = Math.max(...periods.flatMap(p => types.map(t => p.types[t].rate)));
+    const heads = periods.map(p => `<th>${p.period}${p.provisional ? '<br>provisional' : ''}</th>`).join('');
+    const rows = types.map(type => `<tr><th scope="row">${esc(type)}</th>${periods.map(p => {
+      const m = p.types[type], message = type+' · '+periodName(p)+'\n'+metric(m);
+      return `<td><button data-type="${esc(type)}" data-period="${p.period}" data-loss="${esc(message)}"
+        aria-label="${esc(message)}" style="--shade:${m.rate/peak*40}%">${fmt(m.rate)} (${m.count})</button></td>`;
+    }).join('')}</tr>`).join('');
+    host.innerHTML = `<small>Events per year (count). Darker blue means a higher rate. Select a cell to see the events.</small>
+      <div class="scroll"><table class="heat"><thead><tr><th>Attack</th>${heads}</tr></thead><tbody>${rows}</tbody></table></div>`;
+    host.onclick = event => {
+      const cell = event.target.closest('[data-period]');
+      if (cell) show(cell.dataset);
+    };
+  }
+
+  function analysis(data) {
+    const {events,periods,ratios,nowcast,lag} = data;
+    const show = lossTable(events);
+    const [early,middle,late,recent] = periods;
+    const aiCases = events.filter(e => e.ai !== 'none_reported');
+    const growth = [...data.context,{name:'$100M+ incidents',baseline:middle.period,
+      before:middle.all.rate,after:late.all.rate,unit:'count',multiple:ratios.all[0],ci:ratios.all.slice(1)}];
+    const types = Object.keys(early.types);
+    const stats = [
+      [events.length,'events'],
+      [[early.all.rate,middle.all.rate,late.all.rate.toFixed(1)].join(' → '),'a year (2015-18, 2019-22, 2023-24)'],
+      [recent.all.rate,'a year so far in 2025-26 (provisional)'],
+      [data.aiCount,'with any documented AI role']
+    ];
+    $('#loss-stats').innerHTML = stats.map(([value,title],i) =>
+      `<div class="tile" style="--mark:${color(i+1)}"><strong>${value}</strong>${title}</div>`).join('');
+    const evidence = (heads,rows) => `<div class="scroll">${table(heads,rows)}</div>`;
+    const byPeriod = (heads,values) => evidence(['Period',...heads],periods.map(p => [periodName(p),...values(p)]));
+    const chapters = [
+      {
+        title:'The 2019 jump was crypto.',
+        text:`Crypto thefts went from ${early.crypto.rate} to ${middle.crypto.rate} a year. Everything else stayed at about 3 to 4 a year.`,
+        strength:'Strong', reason:`The crypto rate rose ${ratios.crypto[0].toFixed(1)} times. The 95% interval runs from ${ratios.crypto[1].toFixed(1)} to ${Math.round(ratios.crypto[2])}.`,
+        plot:host => lossBars(host,data,'mix'), filter:{crypto:'Yes'},
+        evidence:byPeriod(['Years','Non-crypto','Crypto','All'],p => [p.years,metric(p.noncrypto),metric(p.crypto),metric(p.all)]),
+        method:`We divided each count by the years in its period. The 2019-22 crypto rate divided by the 2015-18 rate is ${ratios.crypto[0].toFixed(2)}× (exact 95% interval ${range(ratios.crypto.slice(1))}).`,
+        caveat:'Only two crypto events set the baseline. That makes the size of the increase uncertain.'
+      },
+      {
+        title:"Attacks multiplied. $100M+ losses didn't.",
+        text:'By 2023-24 the volume measures had roughly doubled. The rate of $100M+ events barely moved from 2019-22.',
+        strength:'Suggestive', reason:'The catalogue interval is wide. Reporting changed in the other series.',
+        plot:host => growthPlot(host,growth), filter:{period:'2019-24'},
+        evidence:evidence(['Measure','Baseline','Baseline per year','2023-24 per year','Ratio','95% interval'],growth.map(g =>
+          [g.name+(g.unit === '$bn' ? ' ($bn)' : ''),g.baseline,fmt(g.before),fmt(g.after),g.multiple.toFixed(g.ci ? 3 : 2)+'×',g.ci ? range(g.ci,3) : 'Unavailable'])),
+        method:`We compared annual averages. The catalogue rate went from ${middle.all.rate} to ${late.all.rate.toFixed(1)} a year, with an exact Poisson interval for the ratio.`,
+        caveat:data.contextSource+' CVEs count vulnerabilities, leak sites count claims and IC3 measures reported dollars.'
+      },
+      {
+        title:"The losses aren't getting bigger either.",
+        text:'The median stayed near $155M in every mature period. One or two huge events can swing totals, like Merck in 2017, LuBian in 2020 and Change Healthcare in 2024.',
+        strength:'Strong', reason:'The median was stable through 2024.', weak:'Only 1 to 4 events per period exceeded $500M.',
+        plot:host => lossStrip(host,data), filter:{},
+        evidence:byPeriod(['Median ($M)','Total ($M)','Above $250M','Above $500M'],p =>
+          [p.median.toFixed(1),fmt(p.total),p.above250,p.above500]),
+        method:'We sorted the best estimates in 2026 dollars and took the middle value, averaging the middle two for even counts.',
+        caveat:'The catalogue starts at $100M. The higher 2025-26 median can change as more losses become public.'
+      },
+      {
+        title:'What kind of attack.',
+        text:'NotPetya and SolarWinds made supply-chain attacks the story of 2017-2020, then they vanished from this record. Ransomware and disruption climbed from 0.5 to about 3 a year by 2023-24, while DeFi and bridge exploits came in a wave in 2021-22.',
+        strength:'Suggestive', reason:'Most cells have fewer than 10 events.',
+        plot:host => heatTable(host,periods,types,show), filter:{},
+        evidence:evidence(['Type',...periods.map(periodName)],types.map(t => [t,...periods.map(p => metric(p.types[t]))])),
+        method:'We assigned each event one attack type and divided each count by the years in that period.',
+        caveat:'One campaign can affect several organisations. Each qualifying victim counts separately.'
+      },
+
+      {
+        title:'Where: a quiet two years outside the US, then a wave.',
+        text:`Outside crypto, non-US victims ran at about 2 a year until 2022. There were none in 2023-24, then ${recent.outside.count} in 2025-26, including Marks and Spencer, Co-op, Jaguar Land Rover, Asahi, ASKUL, SK Telecom, KT, Coupang and the Brazilian PIX heists.`,
+        note:'We checked dozens of non-US candidates from 2023-24 that fell short of $100M. Listed companies, the best measured because they must disclose, stayed at about 2.5 to 2.75 a year through 2024.',
+        strength:'Suggestive', reason:`The 2025 wave is provisional. We saw zero in 2023-24 against about ${Math.round(data.expectedOutside)} expected.`,
+        plot:host => lossBars(host,data,'location'), filter:{crypto:'No',region:'Outside the US'},
+        evidence:byPeriod(['US','95% per year','Outside US','95% per year','Listed (all)'],p =>
+          [metric(p.us),range(p.us.ci),metric(p.outside),range(p.outside.ci),metric(p.listed)]),
+        method:'We split non-crypto events by victim country and calculated annual rates with exact Poisson intervals. Listed counts include crypto.',
+        caveat:'One ownership record is missing. A zero count still allows a true rate as high as 1.84 per year in the 95% interval.'
+      },
+      {
+        title:'2025-26 is already the highest, and it will grow.',
+        text:`Crypto losses become public within days, while other losses take a median of five months to reach $100M in public figures as filings accumulate. Allowing for that, we expect about ${nowcast[2].expected} events in 2025-26 (${nowcast[2].low} to ${nowcast[2].high}), about 15 a year, twice the 2015-24 rate of ${data.mature.rate}.`,
+        strength:'Suggestive', reason:`These data are provisional and less reviewed. The documented rate alone is ${ratios.recent[0].toFixed(1)} times the 2015-24 rate (95% interval ${range(ratios.recent.slice(1),1)}).`,
+        plot:host => lossBars(host,data,'forecast'), filter:{period:recent.period},
+        evidence:evidence(['Provisional','Documented','Expected','90% interval'],nowcast.map(n =>
+          [n.year,n.documented,n.expected,n.low+' to '+n.high]))
+          + evidence(['2015-24','Events','Median days to $100M'],Object.entries(lag).map(([k,v]) => [k,...v])),
+        method:`We counted days from the event to the first public $100M figure, using the first day for partial dates. ${data.nowcastSource}`,
+        caveat:`The model assumes past delays still apply. The two annual estimates are rounded together for the total. The observed comparison is ${metric(recent.all)} against ${metric(data.mature)} in 2015-24, a ratio of ${fmt(ratios.recent[0])} (95% interval ${range(ratios.recent.slice(1))}).`
+      },
+      {
+        title:'Most stolen money stays stolen.',
+        text:'About half of the thefts saw some money come back, but only about one dollar in ten did. Subtracting confirmed returns barely moves the trend.',
+        strength:'Strong', reason:'The share measures confirmed returns. Undisclosed returns make this a lower bound.',
+        plot:host => lossBars(host,data,'money'), filter:{thefts:true},
+        evidence:byPeriod(['Thefts','Any return','Stolen ($bn)','Returned ($bn)','Net ($bn)'],p =>
+          [p.thefts,p.returns,p.stolen.toFixed(3),p.returned.toFixed(3),p.net.toFixed(3)]),
+        method:`We included all thefts, including those outside crypto. ${data.returns} of ${data.thefts} had a confirmed return, worth at least ${data.returnedPercent.toFixed(1)}% of stolen dollars at the time.`,
+        caveat:`The chart scales each return to 2026 dollars using the same conversion as the loss. Frozen assets do not count as returned. ${data.unpriced} returns have no stated amount.`
+      },
+      {
+        title:'AI is barely visible in the record so far.',
+        text:`${data.aiCount} of ${events.length} events have any documented AI role, all in 2026. Only Fideuram clearly shows attackers using AI directly against the victim through a voice-cloned impersonation.`,
+        strength:'Strong', reason:'Most public records never mention AI. This catalogue cannot say whether AI drove the 2025 rise.',
+        plot:host => {
+          host.innerHTML = `<div class="ai-cards">${aiCases.map(e =>
+            `<div><small>${e.year} · Provisional · ${plain(e.ai)}</small><strong>${link(e.url,e.name)}</strong>${esc(e.ai_role)}</div>`
+          ).join('')}</div>`;
+        },
+        filter:{ai:'Any documented role'},
+        evidence:byPeriod(['Confirmed','Suspected','None reported'],p => [p.confirmed,p.suspected,p.noneReported]),
+        method:'We counted confirmed and suspected roles separately. They include defensive uses and indirect links.',
+        caveat:'Most sources do not mention AI. Silence cannot rule out use, and using an AI tool does not establish that its AI capabilities enabled the attack.'
+      }
+    ];
+    const root = $('#chapters');
+    root.innerHTML = chapters.map((ch,i) => `<article>
+      <div><h3>${i+1}. ${esc(ch.title)}</h3><p>${esc(ch.text)}</p>
+      <small><b class="strength">${ch.strength}</b> ${esc(ch.reason)}</small>
+      ${ch.weak ? `<small><b class="strength">Weak</b> ${esc(ch.weak)}</small>` : ''}</div>
+      <div><div class="loss-plot"></div>${ch.note ? `<small>${esc(ch.note)}</small>` : ''}</div>
+      <details><summary>Inspect</summary>${ch.evidence}
+        <p><strong>How we counted</strong> ${esc(ch.method)}</p>
+        <p><strong>Caveats</strong> ${esc(ch.caveat)}</p>
+        <button>Show these events</button>
+      </details></article>`).join('');
+    const plots = root.querySelectorAll('.loss-plot');
+    root.querySelectorAll('details button').forEach((button,i) => button.onclick = () => show(chapters[i].filter));
+    root.onpointermove = root.onpointerdown = event => {
+      const target = event.target.closest('[data-loss]');
+      if (target) showTip(event,target.dataset.loss);
+      else if (event.pointerType === 'mouse') clearTip();
+    };
+    root.onpointerleave = event => { if (event.pointerType === 'mouse') clearTip(); };
+    return () => chapters.forEach((ch,i) => ch.plot(plots[i]));
+  }
+
+  let drawCatalogue;
+  fetch('data/catalogue.json').then(response => {
+    if (!response.ok) throw Error(response.statusText);
+    return response.json();
+  }).then(data => {
+    drawCatalogue = analysis(data);
+    drawCatalogue();
+  }).catch(error => {
+    $('#chapters').textContent = 'Could not load the catalogue: ' + error.message;
+  });
+
+
+  const ledgerFields = {confidence:'Confidence', autonomy:'Autonomy', actor_type:'Actor type'};
+  const filterKeys = Object.keys(ledgerFields);
+  $('#filters').innerHTML = filters(D.incidents, ledgerFields, '');
   let sortKey = 'date', direction = -1, expanded = null;
   const columns = {date:'Date', title:'Title', actor:'Actor', autonomy:'Autonomy', confidence:'Confidence', ai_role:'Roles'};
   function roleChart(items) {
@@ -386,13 +744,7 @@ function dashboard(D) {
     matches.sort((a,b) => direction * String(a[sortKey]).localeCompare(String(b[sortKey])));
     roleChart(matches);
     $('#count').textContent = `${matches.length} documented incidents`;
-    const headers = Object.entries(columns).map(([key,title]) => {
-      const current = sortKey === key;
-      const order = current ? (direction === 1 ? 'ascending' : 'descending') : 'none';
-      const arrow = current ? (direction === 1 ? '↑' : '↓') : '↕';
-      return `<th aria-sort="${order}"><button data-sort="${key}">${title} ${arrow}</button></th>`;
-    });
-    $('#ledger').innerHTML = `<table><thead><tr>${headers.join('')}</tr></thead><tbody>${matches.map(incidentRow).join('')}</tbody></table>`;
+    $('#ledger').innerHTML = `<table><thead><tr>${sortHeaders(columns, sortKey, direction)}</tr></thead><tbody>${matches.map(incidentRow).join('')}</tbody></table>`;
   }
   $('#ledger').onclick = event => {
     const button = event.target.closest('[data-sort]');
@@ -422,6 +774,7 @@ function dashboard(D) {
     monthly(hosts[3], ai.name, autonomy, {stack:true});
     trends();
     cost();
+    drawCatalogue?.();
     ledger();
   }
 
