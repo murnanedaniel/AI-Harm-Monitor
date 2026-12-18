@@ -1,0 +1,64 @@
+name: Refresh and deploy
+
+on:
+  schedule:
+    - cron: '23 5 * * 1'
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 fetch_data.py --strict
+        timeout-minutes: 30
+      - name: Commit refreshed data
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898273+github-actions[bot]@users.noreply.github.com'
+          git add data/data.json data/raw/nvd_cache.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Weekly data refresh $(date -u +%F)"
+            git push origin HEAD:main
+          fi
+
+  deploy:
+    needs: refresh
+    if: always() && (needs.refresh.result == 'success' || needs.refresh.result == 'skipped')
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Build site artifact
+        run: |
+          mkdir -p _site/data
+          cp index.html app.js style.css .nojekyll _site/
+          cp CATALOGUE.md _site/
+          cp data/data.json data/catalogue.json data/main_series.csv _site/data/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - uses: actions/deploy-pages@v4
+        id: deployment

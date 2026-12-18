@@ -1,0 +1,82 @@
+{
+ "method": "All NVD CVE records published in each month (pubStartDate/pubEndDate, full pagination), counted by cve.sourceIdentifier. Fetched 2026-12-18.",
+ "totals": {
+  "2025-06": 3799,
+  "2026-11": 17750
+ },
+ "note": "Oracle publishes quarterly (Jan/Apr/Jul/Oct), so its June figure is seasonally low.",
+ "rows": [
+  {
+   "issuer": "VulnCheck",
+   "source_identifier": "disclosure@vulncheck.com",
+   "2025-06": 32,
+   "2026-11": 2888
+  },
+  {
+   "issuer": "Linux kernel (kernel.org)",
+   "source_identifier": "416baaa9-dc9f-4396-8d5f-8c081fb06d67",
+   "2025-06": 389,
+   "2026-11": 1859
+  },
+  {
+   "issuer": "Microsoft",
+   "source_identifier": "secure@microsoft.com",
+   "2025-06": 69,
+   "2026-11": 1115
+  },
+  {
+   "issuer": "GitHub Security Advisories",
+   "source_identifier": "security-advisories@github.com",
+   "2025-06": 210,
+   "2026-11": 1105
+  },
+  {
+   "issuer": "Patchstack",
+   "source_identifier": "audit@patchstack.com",
+   "2025-06": 580,
+   "2026-11": 819
+  },
+  {
+   "issuer": "VulDB",
+   "source_identifier": "cna@vuldb.com",
+   "2025-06": 782,
+   "2026-11": 812
+  },
+  {
+   "issuer": "Wordfence",
+   "source_identifier": "security@wordfence.com",
+   "2025-06": 176,
+   "2026-11": 603
+  },
+  {
+   "issuer": "Oracle",
+   "source_identifier": "secalert_us@oracle.com",
+   "2025-06": 2,
+   "2026-11": 578
+  },
+  {
+   "issuer": "Google Chrome",
+   "source_identifier": "chrome-cve-admin@google.com",
+   "2025-06": 10,
+   "2026-11": 511
+  },
+  {
+   "issuer": "Adobe",
+   "source_identifier": "psirt@adobe.com",
+   "2025-06": 257,
+   "2026-11": 452
+  },
+  {
+   "issuer": "WPScan",
+   "source_identifier": "contact@wpscan.com",
+   "2025-06": 24,
+   "2026-11": 412
+  },
+  {
+   "issuer": "IBM",
+   "source_identifier": "psirt@us.ibm.com",
+   "2025-06": 48,
+   "2026-11": 364
+  }
+ ]
+}

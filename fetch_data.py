@@ -60,7 +60,9 @@ def read_counts(path):
     return {month: checked_count(value) for month, value in read(path, {}).items()}
 
 
-def nvd_counts(months, offline):
+def nvd_counts(months, offline, failures=None):
+    if failures is None:
+        failures = []
     path = RAW / 'nvd_cache.json'
     cache = read_counts(path)
     if not offline:
@@ -82,36 +84,62 @@ def nvd_counts(months, offline):
                 except HTTPError as exc:
                     retryable = exc.code in (403, 429) or 500 <= exc.code < 600
                     if not retryable or attempt == 4:
+                        failures.append(f'NVD {month}: {exc}')
                         print('NVD', month, exc)
                         break
                     time.sleep(6.5 * 2**attempt)
-                except (URLError, TimeoutError) as exc:
-                    print('NVD unavailable, using cache:', exc)
+                except (URLError, TimeoutError, json.JSONDecodeError) as exc:
+                    failures.append(f'NVD {month}: {exc}')
+                    print('NVD', month, 'unavailable, using cache:', exc)
                     return read_counts(path)
                 finally:
                     last_call = time.monotonic()
     return cache
 
 
+def check_declines(old, new):
+    """Compare available counts only where both builds mark the month complete."""
+    declines = []
+    for name in ('ransomware', 'cves', 'kev'):
+        def complete(data):
+            return {month: checked_count(count)
+                    for month, count in zip(data['months'], data['series'][name])
+                    if count is not None and month != data.get('partial_month')}
+        before, after = complete(old), complete(new)
+        common = before.keys() & after.keys()
+        old_sum = sum(before[m] for m in common)
+        new_sum = sum(after[m] for m in common)
+        if new_sum * 100 < old_sum * 85:
+            declines.append(f'{name}: {old_sum:,} -> {new_sum:,} over {len(common)} complete months')
+    if declines:
+        raise SystemExit('Sanity guard: decline exceeds 15%: ' + '; '.join(declines)
+                         + '. Use --force to override.')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--offline', action='store_true')
-    offline = parser.parse_args().offline
+    parser.add_argument('--strict', action='store_true', help='Fail if any live download fails')
+    parser.add_argument('--force', action='store_true', help='Skip the series decline guard')
+    args = parser.parse_args()
+    offline = args.offline
+    failures = []
     RAW.mkdir(parents=True, exist_ok=True)
     now = datetime.now(timezone.utc)
     months = [f'{y}-{m:02}' for y in range(2019, now.year + 1) for m in range(1, 13)
               if (y, m) <= (now.year, now.month)]
     sources = {}
 
-    def load(name, url):
+    def load(name, url, refresh=True):
         path = RAW / name
-        if not offline:
+        if not offline and (refresh or not path.exists()):
             try:
                 incoming = get(url)
                 if name == 'kev.json':
                     checked_count(incoming['count'])
                 write(path, incoming)
             except (URLError, TimeoutError, json.JSONDecodeError) as exc:
+                failures.append(f'{name}: {exc}')
                 print(name, 'using cache:', exc)
         return read(path)
 
@@ -121,7 +149,8 @@ def main():
     victims = {}
     year_downloads = {}
     for year in range(2020, now.year + 1):
-        rows = load(f'ransomware_{year}.json', RANSOM + str(year))
+        rows = load(f'ransomware_{year}.json', RANSOM + str(year),
+                    refresh=year >= now.year - 1)
         if rows is None:
             continue
         year_downloads[str(year)] = stamp(RAW / f'ransomware_{year}.json')
@@ -162,7 +191,9 @@ def main():
         incidents.append(item)
         autonomy[row['autonomy']][row['date'][:7]] += 1
     sources['Hacking Incidents'] = dict(url=AI, fetched_at=stamp(RAW/'incidents.json'), note='Ledger updated ' + str((feed or {}).get('updated','unknown')))
-    cache = nvd_counts(months, offline)
+    cache = nvd_counts(months, offline, failures)
+    if args.strict and failures:
+        raise SystemExit('Live source downloads failed:\n' + '\n'.join(failures))
     sources['NVD'] = dict(url=NVD, fetched_at=stamp(RAW/'nvd_cache.json'), note='Latest monthly cache update. Gaps are unavailable counts.')
     sources['FBI IC3'] = dict(url=IC3, fetched_at=None, note='Annual totals from the FBI IC3 annual reports, entered by hand.')
     start = min((i['date'][:7] for i in incidents), default='9999')
@@ -187,7 +218,10 @@ def main():
     data['ic3'][-1].update(ai_losses=.893, ai_complaints=22364)
     in_range = sum(months[0] <= item['date'][:7] <= min(months[-1], ai_end) for item in incidents)
     assert sum(sum(v for v in bucket if v is not None) for bucket in data['series']['autonomy'].values()) == in_range
-    write(ROOT/'data/data.json', data)
+    target = ROOT/'data/data.json'
+    if not args.force and target.exists():
+        check_declines(read(target), data)
+    write(target, data)
     print(f'Ransomware: {len(victims):,} unique pairs; {sum(n or 0 for n in data["series"]["ransomware"]):,} plotted')
     print(f'NVD: {sum(cache.get(m) is not None for m in months)}/{len(months)} months; {sum(cache.get(m) or 0 for m in months):,} CVEs')
     print(f'KEV: {sum(additions.values()):,} entries; {sum(linked.values()):,} ransomware-linked; {additions["2021-11"]} initial month')

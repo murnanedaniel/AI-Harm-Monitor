@@ -1,4 +1,8 @@
-data/raw/
+data/raw/*
+!data/raw/nvd_cache.json
+!data/raw/nvd_issuers.json
 __pycache__/
 *.log
 shots/
+TASK.md
+codex_*.md

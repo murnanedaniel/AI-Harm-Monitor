@@ -27,6 +27,11 @@ The $100M+ catalogue has nine short chapters. Open Inspect to check the figures,
 The CVE trend line is an ordinary least squares fit to log monthly counts from January 2019 to November
 2022, extended forward. It's a descriptive comparison, not a test for a structural break.
 
+## Updates
+
+Data is refreshed weekly on Mondays by GitHub Actions. If a source fails or a series drops more than
+15%, the run fails and the site keeps the previous data.
+
 ## Run locally
 
 ```sh
@@ -35,4 +40,5 @@ python3 fetch_data.py                            # refresh data/data.json (stdli
 python3 fetch_data.py --offline                  # rebuild from data/raw without network
 ```
 
-Raw downloads are cached in `data/raw/`, which isn't committed.
+Raw downloads are cached in `data/raw/`. Only `nvd_cache.json` and the fixed comparison
+`nvd_issuers.json` are committed.
