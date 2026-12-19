@@ -1,0 +1,49 @@
+[
+  {
+    "id": "T6",
+    "label": "Commerce and health disruptions",
+    "value_text": "Q4 2026: 10 on the stress-test count, about 2x the 2019-25 rate on a stricter count",
+    "as_of": "2026-12-18",
+    "status": "watching",
+    "note": "2027 counting starts in January. Confirms at 7+ in each of Q1 and Q2.",
+    "sources": []
+  },
+  {
+    "id": "T7",
+    "label": "Infrastructure and transport disruptions",
+    "value_text": "H2 2026: 7 major events, not significantly above the base rate",
+    "as_of": "2026-12-18",
+    "status": "watching",
+    "note": "Confirms at 6+ in each of two consecutive quarters. Refutes at 3 or fewer in a quarter.",
+    "sources": []
+  },
+  {
+    "id": "T8",
+    "label": "Confirmed AI-enabled operational outages",
+    "value_text": "Nov-Dec 2026: 3 reported, 1 government-confirmed (UK DWP)",
+    "as_of": "2026-12-18",
+    "status": "watching",
+    "note": "Confirms at 5+ in H1 2027 or 2 with physical effects. Refutes at zero in H1.",
+    "sources": [
+      {"label": "GOV.UK DWP statement", "url": "https://www.gov.uk/government/organisations/department-for-work-pensions"}
+    ]
+  },
+  {
+    "id": "T9",
+    "label": "2026 non-crypto $100M+ incidents, once disclosed",
+    "value_text": "3 documented so far; confirms at 12+ by 2027-06-30",
+    "as_of": "2026-12-18",
+    "status": "watching",
+    "note": "Refutes at 6 or fewer by 2027-06-30.",
+    "sources": []
+  },
+  {
+    "id": "T10",
+    "label": "Malicious systemic cascades of $1bn or more",
+    "value_text": "2027 count starts in January",
+    "as_of": "2026-12-18",
+    "status": "not_started",
+    "note": "Confirms at 3+ in 2027. Refutes at zero or one.",
+    "sources": []
+  }
+]

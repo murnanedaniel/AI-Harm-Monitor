@@ -4,6 +4,7 @@ import calendar
 from collections import Counter
 from datetime import datetime, timezone
 import json
+import re
 from pathlib import Path
 import tempfile
 import time
@@ -17,6 +18,38 @@ NVD = 'https://services.nvd.nist.gov/rest/json/cves/2.0'
 KEV = 'https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json'
 AI = 'https://hackingincidents.ai/incidents.json'
 IC3 = 'https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf'
+
+
+# Match whole CISA vendor names, including feed aliases. For mixed vendors
+# require a listed product family. SFOS is Sophos Firewall OS.
+EDGE_VENDORS = {
+    'fortinet', 'sonicwall', 'check point', 'zyxel', 'array networks',
+    'watchguard', 'draytek', 'pulse secure',
+}
+EDGE_PRODUCTS = {
+    'ivanti': r'connect secure|policy secure|pulse|epmm|endpoint manager mobile|mobileiron|sentry|cloud services appliance|csa|virtual traffic manager|vtm',
+    'citrix': r'netscaler|adc|application delivery controller|gateway',
+    'palo alto networks': r'pan-os|globalprotect',
+    'cisco': (r'asa|adaptive security appliance|firepower|ftd|fmc|secure firewall management center|'
+              r'ios(?! xr)|ise|identity services engine|(?:small business .*|rv series )routers?'),
+    'juniper': r'junos|srx|screenos',
+    'juniper networks': r'junos|srx|screenos',
+    'f5': r'big-ip',
+    'barracuda': r'esg|email security gateway',
+    'barracuda networks': r'esg|email security gateway',
+    'sophos': r'firewall|sfos',
+}
+OT_VENDORS = {
+    'siemens', 'rockwell automation', 'rockwell', 'schneider electric', 'abb',
+    'honeywell', 'danfoss', 'mitsubishi electric', 'emerson', 'ge', 'general electric',
+    'yokogawa', 'unitronics', 'moxa', 'hitachi energy', 'johnson controls',
+    'delta electronics', 'phoenix contact', 'omron',
+}
+
+
+def is_edge(vendor, product):
+    pattern = EDGE_PRODUCTS.get(vendor)
+    return vendor in EDGE_VENDORS or bool(pattern and re.search(rf'\b(?:{pattern})\b', product, re.I))
 
 
 def write(path, data):
@@ -175,9 +208,17 @@ def main():
     if kev is not None:
         checked_count(kev['count'])
     additions, linked, annual, same = (Counter() for _ in range(4))
+    edge, ot = Counter(), Counter()
     for row in (kev or {}).get('vulnerabilities', []):
         month = row['dateAdded'][:7]
         additions[month] += 1
+        vendor = row['vendorProject'].strip().casefold()
+        product = row['product']
+        # CISA sometimes lists the affected Barracuda products only in the description.
+        if vendor in ('barracuda', 'barracuda networks') and product.casefold() == 'multiple products':
+            product = row.get('shortDescription', '')
+        edge[month] += is_edge(vendor, product)
+        ot[month] += vendor in OT_VENDORS
         linked[month] += row['knownRansomwareCampaignUse'] == 'Known'
         annual[month[:4]] += 1
         same[month[:4]] += row['cveID'].split('-')[1] == month[:4]
@@ -207,6 +248,7 @@ def main():
     data = dict(cve_issuers=issuers, fetched_at=now.isoformat(), sources=sources, months=months, partial_month=months[-1],
                 series=dict(ransomware=ransomware(total), sectors={s:ransomware(c) for s,c in groups.items()},
                             cves=[cache.get(m) for m in months], kev=series(additions,'2021-11',kev_end),
+                            kev_edge=series(edge,'2021-11',kev_end), kev_ot=series(ot,'2021-11',kev_end),
                             kev_initial_load='2021-11', kev_ransomware=series(linked,'2021-11',kev_end),
                             same_year_share={y:same[y]/annual[y] for y in sorted(annual)},
                             autonomy={k:series(c,start,ai_end) for k,c in autonomy.items()}),

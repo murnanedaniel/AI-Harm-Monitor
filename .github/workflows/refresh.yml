@@ -54,8 +54,9 @@ jobs:
         run: |
           mkdir -p _site/data
           cp index.html app.js style.css .nojekyll _site/
-          cp CATALOGUE.md _site/
+          cp CATALOGUE.md PREREGISTRATION.md PREREGISTRATION_AMENDMENT_2026-12-19.md _site/
           cp data/data.json data/catalogue.json data/main_series.csv _site/data/
+          cp data/tripwires_manual.json data/scenarios.json data/signals.json _site/data/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

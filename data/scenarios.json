@@ -1,0 +1,6 @@
+[
+  {"name":"Baseline continuation", "probability":55, "cost":"$7bn to $20bn", "description":"Costly shocks hit individual companies."},
+  {"name":"Elevated", "probability":36, "cost":"$20bn to $50bn", "description":"Several shared providers fail, disrupting their customers."},
+  {"name":"Severe", "probability":7, "cost":"$50bn to $130bn", "description":"A malicious event on the scale of NotPetya or CrowdStrike."},
+  {"name":"Plausible worst case", "probability":2, "cost":"$130bn to $500bn", "description":"A state sabotages industrial systems during a crisis."}
+]

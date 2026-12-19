@@ -70,10 +70,25 @@ function dashboard(D) {
   }
   window.addEventListener('scroll', event => { if (event.target !== tip) clearTip(); }, true);
   document.addEventListener('keydown', event => { if (event.key === 'Escape') clearTip(); });
-  document.addEventListener('pointerdown', event => { if (!event.target.closest('#comparison svg, #harm svg, #trend svg, [data-role], [data-year], [data-loss], #tip')) clearTip(); });
+  document.addEventListener('pointerdown', event => { if (!event.target.closest('#comparison svg, #automatic svg, #harm svg, #trend svg, [data-role], [data-year], [data-loss], #tip')) clearTip(); });
   const line = (x1,y1,x2,y2,stroke='var(--grid)',more='') => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${stroke}" ${more}/>`;
   const label = (x,y,text,anchor='start') => `<text x="${x}" y="${y}" text-anchor="${anchor}">${esc(text)}</text>`;
   const svg = (width,height,body,title) => `<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(title)}">${body}</svg>`;
+  function spark({name,history,c}) {
+    const max = Math.max(1,...history);
+    const points = history.map((v,i) => v == null ? '' : `${history[i-1] == null ? 'M' : 'L'}${i*5} ${29-27*v/max}`).join(' ');
+    return svg(117,32,`<path d="${points}" stroke="${c}" stroke-width="2" fill="none"/>`,name+' monthly counts');
+  }
+  function sparkTips(host,rows,dates) {
+    host.querySelectorAll('svg').forEach((graph,j) => {
+      graph.onpointermove = graph.onpointerdown = event => {
+        const box = graph.getBoundingClientRect();
+        const i = Math.max(0,Math.min(dates.length-1,Math.round((event.clientX-box.left)/box.width*(dates.length-1))));
+        showTip(event,dates[i]+'\n'+rows[j].name+': '+fmt(rows[j].history[i]));
+      };
+      graph.onpointerleave = clearTip;
+    });
+  }
   function comparison() {
     const dates = D.months.filter(m => m !== D.partial_month).slice(-24);
     const current = dates.slice(-3), prior = current.map(yearBefore);
@@ -106,11 +121,6 @@ function dashboard(D) {
     const pos = v => 100*(Math.log2(v)-low)/(high-low);
     const ticks = Array.from({length:high-low+1},(_,i) => 2**(low+i));
     const guides = labels => ticks.map(v => `<span class="${v === 1 ? 'base' : ''}" style="left:${pos(v)}%">${labels ? fmt(v)+'x' : ''}</span>`).join('');
-    function spark({name,history,c}) {
-      const max = Math.max(1,...history);
-      const points = history.map((v,i) => v == null ? '' : `${history[i-1] == null ? 'M' : 'L'}${i*5} ${29-27*v/max}`).join(' ');
-      return svg(117,32,`<path d="${points}" stroke="${c}" stroke-width="2" fill="none"/>`,name+' monthly counts');
-    }
     const host = $('#comparison'), toggle = $('#recent-toggle');
     let asTable = false;
     function draw() {
@@ -125,19 +135,100 @@ function dashboard(D) {
           <strong>${r.name}</strong><span>${r.now}</span><span>${r.before}</span><b>${r.multiple}</b>
           <div class="track">${guides(false)}${r.ratio > 0 ? `<i style="left:${Math.min(pos(1),pos(r.ratio))}%;width:${Math.abs(pos(1)-pos(r.ratio))}%"></i><b style="left:${pos(r.ratio)}%"></b>` : ''}</div>
           ${spark(r)}<small>${r.note}</small></div>`).join('');
-      host.querySelectorAll('svg').forEach((graph,j) => {
-        graph.onpointermove = graph.onpointerdown = event => {
-          const box = graph.getBoundingClientRect();
-          const i = Math.max(0,Math.min(dates.length-1,Math.round((event.clientX-box.left)/box.width*(dates.length-1))));
-          showTip(event,dates[i]+'\n'+rows[j].name+': '+fmt(rows[j].history[i]));
-        };
-        graph.onpointerleave = clearTip;
-      });
+      sparkTips(host,rows,dates);
     }
     toggle.onclick = () => { asTable = !asTable; draw(); };
     draw();
   }
   comparison();
+
+  const statuses = {
+    confirming:['↑','Confirming escalation'],
+    refuting:['↓','Refuting escalation'],
+    neither:['○','Neither'],
+    watching:['○','Watching'],
+    not_started:['◷','Counting starts in 2027']
+  };
+  function card(id,name,status,body) {
+    const [icon,text] = statuses[status];
+    return `<article><h3><span>${esc(id)}</span> ${esc(name)}</h3>
+      <div class="status ${status}"><span aria-hidden="true">${icon}</span> ${text}</div>${body}</article>`;
+  }
+
+  function tripwires() {
+    const dates = months.slice(0,endComplete);
+    const complete = values => cut(values).slice(0,endComplete);
+    const edge = complete(S.kev_edge), ot = complete(S.kev_ot);
+    const additions = complete(S.kev).slice(-3), claims = complete(S.ransomware).slice(-3);
+    const total = values => values.length && values.every(Number.isFinite) ? sum(values) : null;
+    const quarter = values => values.length === 3 ? total(values) : null;
+    const average = values => divide(quarter(values),3);
+    const current = average(edge.slice(-3)), prior = average(edge.slice(-6,-3));
+    const ransomwareKEVs = quarter(complete(S.kev_ransomware).slice(-3));
+    const annual = year => total(ot.filter((_,i) => dates[i].startsWith(year)));
+    const industrial = annual('2027');
+    const latest = dates.at(-1);
+    const started = D.months.at(-1) >= '2027-01';
+    const score = (up,down) => up ? 'confirming' : down ? 'refuting' : 'neither';
+    const rows = [
+      {name:'CISA KEV additions', values:S.kev, c:kev.c,
+        value:additions.map(fmt).join(' / ')+' per month',
+        status:score(additions.every(v => v >= 60),quarter(additions) != null && additions.every(v => v <= 35)),
+        confirm:'60+ each month for 3 months', refute:'35 or fewer each month for 3 months'},
+      {name:'Network-edge KEVs', values:S.kev_edge, c:color(2),
+        value:`${fmt(current)} per month this quarter, ${fmt(prior)} last quarter`,
+        status:score(current >= 20 && prior >= 20,current != null && current <= 6),
+        confirm:'Average of 20+ per month in each of two quarters', refute:'Average of 6 or fewer per month in a quarter'},
+      {name:'OT and industrial-control KEVs', values:S.kev_ot, c:color(7),
+        value:(latest >= '2027-01' ? `${fmt(industrial)} in 2027 · ` : started ? 'No complete 2027 months yet · ' : '')+`${fmt(annual('2026'))} in 2026`,
+        status:!started ? 'not_started' :
+          score(industrial >= 15,latest >= '2027-12' && industrial != null && industrial <= 5),
+        confirm:'15+ in 2027', refute:'5 or fewer at year end'},
+      {name:'Ransomware-linked KEVs', values:S.kev_ransomware, c:linked.c,
+        value:fmt(ransomwareKEVs)+' in the last 3 months. CISA often adds the ransomware flag months later, so recent counts start low',
+        status:score(ransomwareKEVs >= 15,ransomwareKEVs != null && ransomwareKEVs <= 8),
+        confirm:'15+ in a quarter', refute:'8 or fewer in a quarter'},
+      {name:'Ransomware leak-site claims', values:S.ransomware, c:ransomware.c,
+        value:`${fmt(claims.at(-1))} in ${latest} · ${fmt(average(claims))} per month this quarter`,
+        status:score(claims.at(-1) >= 1600,average(claims) != null && average(claims) <= 1100),
+        confirm:'1,600+ in a month', refute:'Average of 1,100 or fewer per month in a quarter'}
+    ];
+    $('#tripwire-period').textContent = `Complete months through ${latest}. Quarters cover ${dates.at(-3)} to ${latest} and ${dates.at(-6)} to ${dates.at(-4)}. Lines show 24 monthly counts.`;
+    const host = $('#automatic');
+    rows.forEach(row => row.history = complete(row.values).slice(-24));
+    host.innerHTML = rows.map((row,i) => card('T'+(i+1),row.name,row.status,
+      `<div class="reading"><strong>${esc(row.value)}</strong>${spark(row)}</div>
+       <small><b>Confirms</b> ${row.confirm}</small><small><b>Refutes</b> ${row.refute}</small>`)).join('');
+    sparkTips(host,rows,dates.slice(-24));
+  }
+  tripwires();
+
+  function loadSection(file,selector,render) {
+    const host = $(selector);
+    fetch('data/'+file+'.json').then(response => {
+      if (!response.ok) throw new Error(response.status);
+      return response.json();
+    }).then(data => { host.innerHTML = render(data); }).catch(error => {
+      console.error(file,error);
+      host.textContent = 'Data unavailable.';
+    });
+  }
+  loadSection('tripwires_manual','#manual',items => items.map(item =>
+    card(item.id,item.label,item.status,`<strong>${esc(item.value_text)}</strong>
+      <small>${esc(item.note)}</small><small>Checked by hand · ${esc(item.as_of)}
+      ${item.sources.map(s => ' · '+link(s.url,s.label)).join('')}</small>`)).join(''));
+
+  loadSection('scenarios','#probabilities',items => items.map(item =>
+    `<div class="scenario"><strong>${esc(item.name)}</strong>
+      <div class="probability"><div><i style="width:${Number(item.probability)}%"></i></div>${fmt(item.probability)}%</div>
+      <b>${esc(item.cost)}</b><span>${esc(item.description)}</span></div>`).join(''));
+
+  loadSection('signals','#digest',data => data.items.filter(item => item.status === 'verified')
+    .sort((a,b) => b.date.localeCompare(a.date)).slice(0,12).map(item =>
+      `<article><small>${esc(item.date)} · ${esc(item.confidence)} confidence · ${link(item.url,item.source_label)}</small>
+        <h3>${esc(item.headline)}</h3><p>${esc(item.why)}</p></article>`).join('')
+    || '<p>First weekly digest due on 2026-12-21.</p>');
+
 
   function scaleControl(selector, redraw) {
     const host = $(selector);
