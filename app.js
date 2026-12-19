@@ -224,7 +224,7 @@ function dashboard(D) {
       <b>${esc(item.cost)}</b><span>${esc(item.description)}</span></div>`).join(''));
 
   loadSection('signals','#digest',data => data.items.filter(item => item.status === 'verified')
-    .sort((a,b) => b.date.localeCompare(a.date)).slice(0,12).map(item =>
+    .sort((a,b) => b.date.localeCompare(a.date)).slice(0,20).map(item =>
       `<article><small>${esc(item.date)} · ${esc(item.confidence)} confidence · ${link(item.url,item.source_label)}</small>
         <h3>${esc(item.headline)}</h3>${item.what ? `<p>${esc(item.what)}</p>` : ''}<p class="why"><b>Why it matters:</b> ${esc(item.why)}</p></article>`).join('')
     || '<p>First weekly digest due on 2026-12-21.</p>');
