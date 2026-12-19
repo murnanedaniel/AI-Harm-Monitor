@@ -1,1 +1,106 @@
-{"updated":"2026-12-19","items":[]}
+{
+ "updated": "2026-12-19",
+ "week": "2026-12-19",
+ "items": [
+  {
+   "date": "2026-12-16",
+   "headline": "Swiss critical-infrastructure attack reports jump to 101 in two weeks",
+   "what": "Switzerland's cyber agency received 101 mandatory attack reports from critical-infrastructure operators in the first two weeks of December, against 82 in November and a usual 40 a month. It confirmed AI agents in some of them. No attack caused an outage; disruptions came only from systems taken offline as a precaution.",
+   "why": "Mandatory reporting gives an early official count, months before losses show up. Incident-response firms were near capacity.",
+   "source_label": "Swiss NCSC press release",
+   "url": "https://www.bacs.admin.ch/en/newnsb/e49tO-t4z6Nk",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "date": "2026-12-15",
+   "headline": "Allstate tells the SEC its cyberattacks were AI-driven; three other insurers also hit",
+   "what": "Allstate, MetLife, Principal Financial and Athene each disclosed cyber incidents by 15 December. Allstate told the SEC it now believes the attacks were AI-driven, and that taking systems offline disrupted customer service, agent support and new sales. Fitch said credit profiles were not materially affected but future attacks could trigger downgrades.",
+   "why": "A first company filing that attributes attacks to AI. Allstate expects no material impact.",
+   "source_label": "Allstate Form 8-K (SEC EDGAR)",
+   "url": "https://www.sec.gov/Archives/edgar/data/899051/000089905126000166/all-20261215.htm",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "date": "2026-12-14",
+   "headline": "Operation Dystopia disrupts the Akira ransomware group",
+   "what": "On 14 December the US Justice Department and 12 partner countries announced Operation Dystopia against the Akira ransomware group: over 300 servers and domains seized or disrupted, one arrest in Romania, about $3 million in cryptocurrency seized, and more than 1,650 organisations warned they were being targeted, letting dozens of US victims avoid encryption.",
+   "why": "Good news: a takedown and early warnings that let some victims avoid encryption.",
+   "source_label": "US Department of Justice",
+   "url": "https://www.justice.gov/opa/pr/us-and-foreign-partners-disrupt-one-worlds-largest-ransomware-networks",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "date": "2026-12-14",
+   "headline": "UK and EU sanctions expose a Russian attack on UK energy and Iranian attacks on French supermarkets",
+   "what": "On 14 December the UK sanctioned Russia's FSB Centre 16 and revealed it \"almost certainly\" attacked a target in Britain's energy sector in June; impact was limited and supply was never threatened. The same day the EU sanctioned an Iranian Revolutionary Guard cyber unit over attacks on refrigeration at about 700 French supermarkets, which reports say caused at least 15 fires.",
+   "why": "State attacks on energy and food retail. The UK attack had limited impact. The 15 fires figure comes from secondary reports.",
+   "source_label": "GOV.UK news release",
+   "url": "https://www.gov.uk/government/news/uk-sanctions-russian-spies-behind-cyber-attack-on-britain",
+   "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "date": "2026-12-11",
+   "headline": "US warns of AI attack toolkits; Microsoft web-server flaw exploited by a worm",
+   "what": "The FBI (5 December) and CISA (updated 8 and 15 December) warned that attackers are using AI agent toolkits such as ARTEX against US government and critical-infrastructure networks. Separately, a critical Microsoft web-server flaw, NemesIIS, patched 8 December, is being mass-exploited, including by a self-spreading worm. Microsoft saw ARTEX in many of those attacks.",
+   "why": "A wormable flaw plus AI toolkits is the mechanism behind the severe scenarios. Watch KEV and disruption counts.",
+   "source_label": "Microsoft Security Blog (worm, ARTEX, patch dates); FBI PSA I-120526-PSA",
+   "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "date": "2026-12-11",
+   "headline": "Maryland declares a state of emergency over AI-driven cyber incidents",
+   "what": "Maryland's governor declared a state of emergency on 11 December over \"AI-driven\" cyber incidents, with the state unemployment insurance portal still offline and the National Guard helping. The state said vendor backlogs limit its ability to bring in outside technical support at the scale needed.",
+   "why": "A government benefit system offline with National Guard help. The state gives no evidence for the AI attribution.",
+   "source_label": "Office of Governor Wes Moore",
+   "url": "https://governor.maryland.gov/news/press-releases/governor-moore-declares-state-emergency-protect-marylanders-against-recent-ai-driven-cyber-inc",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "date": "2026-12-10",
+   "headline": "Ransomware leak-site victims already above all of 2025; fewer victims paying",
+   "what": "Orange Cyberdefense counted 7,515 ransomware victims on leak sites in January to September 2026, more than the 7,097 in all of 2025, and reports a 60% rise. Citing GuidePoint data, it says the share of victims who pay during negotiations fell from 50% in 2025 to under 21%.",
+   "why": "More victims named, fewer paying. Rests on one trade-press report; the 60% rise has no stated comparison period.",
+   "source_label": "Infosecurity Magazine on Orange Cyberdefense Security Navigator 2027",
+   "url": "https://www.infosecurity-magazine.com/news/ransomware-attacks-up-sharp-drop/",
+   "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "date": "2026-12-09",
+   "headline": "UK plans to ban ransom payments by the public sector and critical infrastructure",
+   "what": "On 9 December the UK launched a National Cyber Action Plan with £2.5 billion over four years. It will ban ransom payments by the public sector and critical infrastructure providers and make medium and large organisations report ransomware attacks. The minister repeated the Prime Minister's statement that more AI-assisted attacks were reported in November than in the previous six months combined.",
+   "why": "Policy that will change what gets reported and paid, and so how our series read from 2027.",
+   "source_label": "GOV.UK, Security Minister's speech",
+   "url": "https://www.gov.uk/government/speeches/security-minister-launches-national-cyber-action-plan",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "date": "2026-12-08",
+   "headline": "UK tests find an open-weight model comparable to a recent closed frontier model on cyber ranges",
+   "what": "The UK AI Security Institute tested Moonshot's open-weight Kimi K3.1 Pro on three new simulated network attack ranges and found it performed comparably to Anthropic's Claude Mythos 5, the closed frontier of June 2026. Neither finished the hardest range. Kimi refused no tasks. The ranges had no active defenders.",
+   "why": "Capability that refuses nothing is now openly downloadable, though AISI says the gap to the best closed models has broadly held.",
+   "source_label": "UK AI Security Institute blog",
+   "url": "https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "date": "2026-12-05",
+   "headline": "Anthropic has reported 5,279 AI-found bugs to open-source projects; 27% known patched",
+   "what": "Anthropic says that by 5 December it had reported 5,279 vulnerabilities found by its Claude models to 718 open-source projects, and that 1,424 of them (27%) are known to be patched. 311 CVE records and 599 GitHub advisories have been issued.",
+   "why": "AI is finding bugs faster than projects fix them. Not every report is confirmed; 3,315 were reported directly and may include false positives.",
+   "source_label": "Anthropic CVD dashboard",
+   "url": "https://red.anthropic.com/2026/cvd/",
+   "confidence": "high",
+   "status": "verified"
+  }
+ ]
+}
