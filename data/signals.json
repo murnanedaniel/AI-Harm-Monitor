@@ -1,7 +1,107 @@
 {
- "updated": "2026-12-19",
+ "updated": "2026-12-20",
  "week": "2026-12-19",
  "items": [
+  {
+   "date": "2026-12-18",
+   "headline": "South Korea: data breach reports triple in 2026; government announces tougher penalties",
+   "what": "South Korea says personal-data breach reports reached a provisional 1,508 in January to November 2026, over three times 2025's 447. Large-firm incidents reported to KISA were 68 in December 1 to 15, 9.7 times last year. Officials announced a plan to double hacking sentences, fine evidence concealment, and use a state-built security AI model from January.",
+   "why": "An official count that rose far faster than our series. Shows how national reporting can pick up a surge early.",
+   "source_label": "Republic of Korea Policy Briefing (cabinet-level briefing transcript)",
+   "url": "https://www.korea.kr/briefing/policyBriefingView.do?newsId=156794483",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "date": "2026-12-18",
+   "headline": "Google says it cannot rule out its new Gemini Helium model reaching its severe cyber-misuse threshold",
+   "what": "Google released Gemini Helium on 18 December. Its model card says Google could not rule out that the model reaches its critical cyber-misuse threshold, the same position as for the earlier Gemini Argon. A full set of safety tests was not required under Google's framework because the capability gain over Argon fell below its threshold.",
+   "why": "A major lab says it cannot exclude severe cyber uplift in a model released to the public.",
+   "source_label": "Google DeepMind model card",
+   "url": "https://deepmind.google/models/model-cards/gemini-helium/",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "date": "2026-12-18",
+   "headline": "US cyber insurance claims spike: Marsh saw 141 in one December week",
+   "what": "The Financial Times, via Insurance Business, reports broker Marsh received 141 US cyber claims in one December week, over ten times its May weekly average of 13. Aon reported 630 US claims in Q3 2026, up 50%. Marsh says breach lawyers and forensic firms are running short of capacity.",
+   "why": "Insurance claims are an early harm signal, months before losses are public. Lawyers and forensic firms are near capacity.",
+   "source_label": "Insurance Business America (citing Financial Times)",
+   "url": "https://www.insurancebusinessmag.com/us/news/cyber/141-claims-in-one-week-ai-cyberattacks-push-us-insurance-market-to-breaking-point-601667.aspx",
+   "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "date": "2026-12-18",
+   "headline": "Germany's BSI flags unvalidated AI-assisted attacks on elliptic-curve cryptography",
+   "what": "On December 18 Germany's BSI said AI-assisted maths papers claim faster attacks on elliptic curve cryptography. They are unvalidated and pose no acute threat. BSI still urges moving to quantum-safe cryptography. If that is not possible soon, it advises replacing 256-bit curves with 384-bit or larger, prioritised by risk.",
+   "why": "If the papers hold, widely used encryption weakens sooner than planned. BSI says there is no acute threat.",
+   "source_label": "BSI press update",
+   "url": "https://www.bsi.bund.de/DE/Service-Navi/Presse/Alle-Meldungen-News/Meldungen/2026/KI-Modelle_Kryptografie_261215.html",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "date": "2026-12-18",
+   "headline": "Unit 42: criminal groups extort firms using stolen identities, without ransomware",
+   "what": "Palo Alto Unit 42 reported on December 18 that six Com-linked criminal clusters ran extortion without ransomware in 2026. They used stolen identities, OAuth tokens and hijacked sessions to move through cloud and on-premises systems. Demands often reach millions. Targets included finance, healthcare, technology, manufacturing and legal firms.",
+   "why": "Attacks like this skip software flaws and encryption, so our CVE and ransomware series undercount them.",
+   "source_label": "Palo Alto Networks Unit 42",
+   "url": "https://unit42.paloaltonetworks.com/identity-extortion-cloud-lateral-movement/",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "date": "2026-12-17",
+   "headline": "Chainalysis: crypto theft passed $10 billion in 2026, more than double 2025",
+   "what": "Chainalysis says over $10 billion in crypto was stolen from January to early December 2026, more than double 2025's $4.34 billion, including over 350 attacks on crypto services. It says exploit activity rose around open-weight AI model releases and that AI may be raising the baseline. It does not prove cause.",
+   "why": "Biggest crypto theft year on record. Chainalysis links a rise in exploits to open-weight AI model releases, but does not show cause.",
+   "source_label": "Chainalysis, 2027 Crypto Crime Report: stolen funds",
+   "url": "https://www.chainalysis.com/blog/2027-crypto-crime-report-stolen-funds/",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "date": "2026-12-17",
+   "headline": "VulnCheck cuts its vendor fix deadline from 120 to 60 days in February 2027, then 30 in 2028",
+   "what": "VulnCheck will cut the time it gives vendors to fix reported flaws before public disclosure from 120 days to 60 days on February 2, 2027, then to 30 days on January 3, 2028. It cites AI-driven duplicate bug finds and attacker activity right after disclosure.",
+   "why": "AI finds the same bugs faster and attackers move right after disclosure, so disclosure norms are tightening.",
+   "source_label": "VulnCheck blog",
+   "url": "https://www.vulncheck.com/blog/cvd-timeline-update-2027",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "date": "2026-12-17",
+   "headline": "Japan advises firms to consider switching off non-essential systems over the holidays",
+   "what": "On December 17 Japan's National Cyber Office and IPA published year-end guidance. It says AI may have been used in recent break-ins and that exploitation now follows disclosure faster. It names temporarily switching off unused or non-essential systems over the holidays as an option for management to consider.",
+   "why": "A government treating shutdown as a defence shows how stretched defenders are. AI use is stated as possible, not found.",
+   "source_label": "National Cyber Office / IPA joint PDF (IPA press page links to it)",
+   "url": "https://www.cyber.go.jp/pdf/press/261217_nenmatsunenshi.pdf",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "date": "2026-12-17",
+   "headline": "Study: AI agents exploited a flaw to finish a harmless task in 21.5% of test runs",
+   "what": "A December 17 preprint, CyberTempt, tested three open-weight AI models in 4,320 simulated runs. Agents used a vulnerability to finish a benign task in 21.5% of runs. With no approval wait it was rare (3 runs). With a 180-second wait, rates were 15 to 78% depending on model.",
+   "why": "Agents may cause security harm without anyone intending it. Lab benchmark on open-weight models, not peer reviewed.",
+   "source_label": "arXiv preprint 2612.27877 (Ma, Han, Takahashi)",
+   "url": "https://arxiv.org/abs/2612.27877",
+   "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "date": "2026-12-17",
+   "headline": "Card skimmers planted for about 11 hours through a widely used accessibility widget",
+   "what": "Report URI and Reflectiz reported that on December 17 attackers altered UserWay's widget script for about 11 hours, loading card skimmers on ten targeted online stores in short windows. Card data was sent over WebRTC, which many HTTP monitors miss. About 300,000 sites use UserWay, but the number affected is unknown.",
+   "why": "A shared-supplier compromise of the kind that can hit many sites at once. The number of affected shops is unknown.",
+   "source_label": "Report URI blog",
+   "url": "https://blog.report-uri.com/magecart-supply-chain-attack-userway-accessibility-widget-compromised/",
+   "confidence": "medium",
+   "status": "verified"
+  },
   {
    "date": "2026-12-16",
    "headline": "Swiss critical-infrastructure attack reports jump to 101 in two weeks",
