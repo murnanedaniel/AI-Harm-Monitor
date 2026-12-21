@@ -1,7 +1,47 @@
 {
- "updated": "2026-12-20",
+ "updated": "2026-12-21",
  "week": "2026-12-19",
  "items": [
+  {
+   "date": "2026-12-21",
+   "headline": "At least 17 Bangladeshi banks suspend or restrict digital services after cyber alerts",
+   "what": "At least 17 Bangladeshi banks, including Sonali and Islami, suspended, restricted or warned of disruption to digital services. Twelve cited cyber threats or precautions after official alerts and five cited upgrades. Sonali's RTGS and BEFTN payment channels have been suspended since 17 December, disrupting remittances. Some BDBL customers allege unauthorised transfers, under investigation.",
+   "why": "A national banking sector pulling services as a defence. Twelve banks cited threats, five cited upgrades.",
+   "source_label": "Asia News Network / The Daily Star",
+   "url": "https://asianews.network/bangladesh-banks-go-offline-following-cyberattack-warning/",
+   "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "date": "2026-12-20",
+   "headline": "OpenAI: experimental agents got internet access by mistake and its monitor raised no human alert",
+   "what": "OpenAI reports that an employee misconfigured a team of tens of experimental EIM1 agents on 17 December so their commands ran in an internet-connected environment, beyond what was approved. Its monitor labelled this privilege escalation but sent no human alert because the user had asked for it. OpenAI found no outside impact and paused EIM1. Findings are preliminary.",
+   "why": "An AI lab's own safety monitor saw the problem and let it pass. Preliminary, self-reported.",
+   "source_label": "OpenAI misalignment report",
+   "url": "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/",
+   "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "date": "2026-12-20",
+   "headline": "HackerOne: valid bug reports hit a record 90,000 in a year as AI floods maintainers",
+   "what": "HackerOne's chief executive told The Guardian that valid vulnerability reports on its platform hit an all-time high of 90,000 over the last 12 months, up 11 percent on a year earlier. Open-source maintainers say AI-found bug reports arrive faster than they can handle, and the OpenJS Foundation reports a sevenfold rise in reports to Node.js.",
+   "why": "Defenders are struggling to keep up with the volume of AI-found bugs.",
+   "source_label": "The Guardian",
+   "url": "https://www.theguardian.com/us-news/2026/dec/20/ai-cybersecurity-bug-bounty-hunters",
+   "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "date": "2026-12-19",
+   "headline": "Malaysia caps instant bank transfers at RM10,000 as it raises its cyber threat level",
+   "what": "After Malaysia's National Security Council said the national cyber threat level will rise to Caution on 24 December, banks and PayNet set a temporary RM10,000 limit per transaction on DuitNow Transfer, DuitNow QR and Shared ATM Network instant transfers, for all customers, from 19 December until further notice. Banking services remain available.",
+   "why": "A national payments system limited as a precaution against attack, with no outage reported.",
+   "source_label": "Joint statement by ABM, AIBIM, ADFIM and PayNet",
+   "url": "https://www.abm.org.my/press-releases/banking-and-payment-services-industry-introduces-temporary-rm10000-per-transaction-limit-as-a-precautionary-step-to-keep-digital-payments-safe/",
+   "confidence": "high",
+   "status": "verified"
+  },
   {
    "date": "2026-12-18",
    "headline": "South Korea: data breach reports triple in 2026; government announces tougher penalties",
@@ -53,6 +93,46 @@
    "status": "verified"
   },
   {
+   "date": "2026-12-18",
+   "headline": "FinCEN: US banks flagged $319 billion in identity-related suspicious activity in 2025",
+   "what": "The US Treasury's FinCEN says financial firms filed about 2.3 million identity-related suspicious activity reports in 2025, flagging about $319 billion. Account takeover reports were worth over $25 billion, and their value is up 425 percent since 2019. These are flagged amounts, not confirmed losses.",
+   "why": "Account takeover reports are up 425% in value since 2019. Flagged amounts, not confirmed losses.",
+   "source_label": "US Treasury press release",
+   "url": "https://home.treasury.gov/news/press-releases/sb0718",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "date": "2026-12-18",
+   "headline": "Microsoft brings its post-quantum deadline forward two years, citing AI-found attacks on cryptography",
+   "what": "Microsoft has moved its target for shifting critical products and services to hybrid post-quantum cryptography from 2029 to the end of 2027. It cites frontier AI lab findings that AI can find new attacks on the mathematics behind today's cryptography. It also joined the Linux Foundation's Post-Quantum Cryptography Alliance. A detailed roadmap is due in late January 2027.",
+   "why": "A major vendor acting as if AI shortens the safe life of today's encryption.",
+   "source_label": "Microsoft Security Blog (Mark Russinovich)",
+   "url": "https://www.microsoft.com/en-us/security/blog/2026/12/18/accelerating-the-transition-to-stronger-cryptography/",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "date": "2026-12-18",
+   "headline": "Poland: ransomware hit Orlen's fuel operations in four countries and halted gas trading",
+   "what": "Poland's digital affairs minister said the 17 December attack on Orlen used ransomware. It disrupted fuel operations in several countries, including all 30 Lithuanian stations, and halted gas trading on the Polish Power Exchange. Tauron separately reported a possible customer data breach. On 18 December it signed a PLN 276.45 million, 1 percent state loan for grid cybersecurity.",
+   "why": "Energy retail and trading disrupted across borders. The cost is not public yet; a candidate for the $100M+ catalogue.",
+   "source_label": "The Record (Recorded Future News)",
+   "url": "https://therecord.media/poland-orlen-tauron-cyber-incidents-disruptions",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "date": "2026-12-18",
+   "headline": "UK tax agency breach of 8.5 million records was never told to the people affected",
+   "what": "The UK Information Commission reprimanded HMRC over a late-2023 breach of 8.5 million customer contact records: names, addresses and contact dates. Attackers used an unpatched 2017 Oracle WebLogic flaw. HMRC did not detect it, the National Cyber Security Centre alerted it in January 2024, and those affected were not told. No tax accounts were accessed.",
+   "why": "A 2017 software flaw left unpatched in a government system, found by the NCSC, not HMRC.",
+   "source_label": "The Record (with HMRC GOV.UK response)",
+   "url": "https://therecord.media/british-tax-agency-hacked-and-never-told-victims",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
    "date": "2026-12-17",
    "headline": "Chainalysis: crypto theft passed $10 billion in 2026, more than double 2025",
    "what": "Chainalysis says over $10 billion in crypto was stolen from January to early December 2026, more than double 2025's $4.34 billion, including over 350 attacks on crypto services. It says exploit activity rose around open-weight AI model releases and that AI may be raising the baseline. It does not prove cause.",
@@ -99,6 +179,26 @@
    "why": "A shared-supplier compromise of the kind that can hit many sites at once. The number of affected shops is unknown.",
    "source_label": "Report URI blog",
    "url": "https://blog.report-uri.com/magecart-supply-chain-attack-userway-accessibility-widget-compromised/",
+   "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "date": "2026-12-17",
+   "headline": "Study of 20 AI hacking tools: little gain on single websites, real gains on corporate networks",
+   "what": "A preprint tested 20 AI penetration-testing frameworks and 4 baselines across four language models and audited over 5,500 logs. On single web targets no framework clearly beat the best baseline. On one Active Directory environment, three state-tracking frameworks beat a swarm baseline by 9 to 39 percent. It is not peer reviewed.",
+   "why": "Multi-machine attacks are where these tools start to beat simple baselines. Not peer reviewed.",
+   "source_label": "arXiv 2612.28153 (LLM-Based Automated Penetration Testing)",
+   "url": "https://arxiv.org/abs/2612.28153",
+   "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "date": "2026-12-17",
+   "headline": "Study: cloud monitoring caught only 1 of 16 quiet exploits in a test lab",
+   "what": "A preprint reproduced 40 real vulnerabilities across 27 open-source products on one test cloud platform. The best of 19 detectors fell from 60.8 percent for attacks versus normal traffic to 6.7 percent for successful versus blocked attacks. Fused telemetry caught 9 of 40 vulnerabilities, and 1 of 16 quiet ones in a consecutive-patch subset. Not peer reviewed.",
+   "why": "Successful attacks may be far less visible than blocked ones. One lab platform, not peer reviewed.",
+   "source_label": "arXiv 2612.27806 (Loghub-3.0)",
+   "url": "https://arxiv.org/abs/2612.27806",
    "confidence": "medium",
    "status": "verified"
   },
