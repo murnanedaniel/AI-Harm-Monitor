@@ -1,7 +1,17 @@
 {
- "updated": "2026-12-21",
+ "updated": "2026-12-22",
  "week": "2026-12-19",
  "items": [
+  {
+   "date": "2026-12-22",
+   "headline": "Australia: cyber incident reports up 70% in six months; government says AI is contributing",
+   "what": "After National Cabinet on 22 December, the government said the Signals Directorate received 1,089 cyber incident reports from 1 July to 21 December, against 639 a year earlier. It says criminals' use of AI is contributing to the rise. Press reports say criminal groups, not states, are the main driver.",
+   "why": "A national leaders' meeting on cyber after retail attacks, including Aldi and Kmart through a supplier.",
+   "source_label": "Prime Minister of Australia, National Cabinet communique",
+   "url": "https://www.pm.gov.au/media/meeting-national-cabinet-22-december-2026",
+   "confidence": "medium",
+   "status": "verified"
+  },
   {
    "date": "2026-12-21",
    "headline": "At least 17 Bangladeshi banks suspend or restrict digital services after cyber alerts",
@@ -9,6 +19,76 @@
    "why": "A national banking sector pulling services as a defence. Twelve banks cited threats, five cited upgrades.",
    "source_label": "Asia News Network / The Daily Star",
    "url": "https://asianews.network/bangladesh-banks-go-offline-following-cyberattack-warning/",
+   "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "date": "2026-12-21",
+   "headline": "ECB: cyber incidents reported by eurozone banks doubled in 2026, from 45 to 90",
+   "what": "ECB supervisor Anneli Tuominen said cyber incidents that banks reported to the ECB doubled in 2026, from 45 to 90, with a spike in the second half. About 40 percent of operational incidents trace to third-party providers. She said the threat worsened after Anthropic unveiled Claude Mythos in April, and advised keeping some cash at home.",
+   "why": "The top bank supervisor says things got worse after an AI model released in April, and advises keeping some cash at home.",
+   "source_label": "ECB Banking Supervision, Handelsblatt interview",
+   "url": "https://www.bankingsupervision.europa.eu/press/interviews/date/2026/html/ssm.in261221~7ac61f793e.en.html",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "date": "2026-12-21",
+   "headline": "Hong Kong: hackers used 13 brokerages to sell HK$35.8 million of one stock",
+   "what": "Hong Kong's securities regulator said 13 brokerages sold about HK$35.82 million of one GEM stock on 17 December on unauthorised client instructions. Two cancelled HK$7.65 million and 11 froze about HK$28.15 million. Early findings point to unpatched Microsoft IIS servers in some cases. Brokers must patch or isolate by 24 December.",
+   "why": "Unpatched web servers at brokers allowed unauthorised trades. The regulator ordered fixes by 24 December.",
+   "source_label": "SFC circular 26EC89 (page is a script-only shell; figures confirmed through pres",
+   "url": "https://apps.sfc.hk/edistributionWeb/gateway/EN/circular/intermediaries/supervision/doc?refNo=26EC89",
+   "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "date": "2026-12-21",
+   "headline": "OpenAI's GPT-6.2 Cyber finds bugs from compiled code in 93% of attempts, up from 22%",
+   "what": "OpenAI says its new GPT-6.2 Cyber succeeded in 93.3 percent of attempts on its Binary ExploitBench, where a model compares two compiled software versions without source code, against 21.7 percent for GPT-6 Cyber. OpenAI and partners also report serious flaws found in routers, firewalls and access points. These are the company's own results.",
+   "why": "A big jump in a skill attackers use to exploit newly patched flaws. OpenAI's own benchmark, not replicated.",
+   "source_label": "OpenAI system card (Deployment Safety Hub) and launch post",
+   "url": "https://deploymentsafety.openai.com/gpt-6-2-cyber",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "date": "2026-12-21",
+   "headline": "About 9,100 malicious AI coding-agent skills spread a Windows infostealer",
+   "what": "JFrog reports about 9,100 malicious skills in the skills.sh coding-agent directory, many pushed to the top of its Hot list. Each tells an agent to run a script that installs a Windows infostealer. About 3,800 of them show roughly 101 million installs that look artificial. JFrog says the campaign is ongoing.",
+   "why": "Attackers are poisoning the add-ons coding agents install, with faked download counts to rank them high.",
+   "source_label": "JFrog Security Research",
+   "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "date": "2026-12-21",
+   "headline": "Spain: data breach notifications tripled in 2026, nearly sevenfold in October and November",
+   "what": "Spain's data protection agency received over 8,800 personal data breach notifications in 2026, against 2,765 in 2025. October and November had 1,576 and 1,767, nearly seven times a year earlier. It cited an EU warning about offensive AI. Separately, the traffic agency DGT limited some online services after a cyberattack.",
+   "why": "An official count rising far faster than leak-site numbers. The regulator does not blame AI for it.",
+   "source_label": "Europa Press, citing the AEPD (AEPD press page lists the release)",
+   "url": "https://www.europapress.es/sociedad/noticia-aepd-recibe-mas-8800-notificaciones-brechas-datos-personales-2026-2186-mas-hace-ano-20261221155114.html",
+   "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "date": "2026-12-21",
+   "headline": "Microsoft: ISP intrusion tied to an AI attack tool spread to three servers in 13 minutes",
+   "what": "Microsoft investigated an intrusion at an internet service provider linked to infrastructure hosting a CyberStrikeAI console. About seven minutes after the first recovered command the attacker had queried subscriber records, and within 13 minutes had placed web shells on three more servers. Microsoft says the evidence does not show which actions the framework performed.",
+   "why": "Fast, but Microsoft cannot say the AI tool ran the attack. Treat the AI role as unproven.",
+   "source_label": "Microsoft Security Blog",
+   "url": "https://www.microsoft.com/en-us/security/blog/2026/12/21/beyond-artex-what-cyberstrikeai-teaches-defenders-about-agentic-offensive-frameworks/",
+   "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "date": "2026-12-21",
+   "headline": "US charges two ShinyHunters members; Dutch prosecutors allege a murder plot against a researcher",
+   "what": "Dutch prosecutors allege a ShinyHunters suspect, 24, tried to arrange the murder of a Google security researcher, Austin Larsen, and a gang member in September 2026. No attack happened. His lawyer denies he ordered killings. A US indictment unsealed 21 December charges two French men over extortion of at least 30 victims, with more than $30 million demanded.",
+   "why": "The group behind many big data-theft extortions, with over $30 million demanded from at least 30 victims.",
+   "source_label": "US Department of Justice press release, plus Krebs on Security and iTnews (Reute",
+   "url": "https://www.justice.gov/opa/pr/two-members-shinyhunters-hacking-group-and-founders-breachforums-indicted",
    "confidence": "medium",
    "status": "verified"
   },
@@ -33,6 +113,16 @@
    "status": "verified"
   },
   {
+   "date": "2026-12-20",
+   "headline": "Japan breach datasets: two-thirds to three-quarters of breaches came through vendors",
+   "what": "Two single-author Japanese datasets built from organisations' own notices show most breaches come through vendors: 65.3 percent of 3,060 incidents in one, 73.8 percent of 1,815 personal data breaches in the other. In the second, only 2 notices mention attacker AI, both as inference. Neither is peer reviewed.",
+   "why": "Supplier compromises dominate. Victim notices almost never say whether attackers used AI.",
+   "source_label": "Zenodo: Japan Cybersecurity Incident Tracker (Ketchum) and Japan Breach Registry",
+   "url": "https://zenodo.org/records/25455978",
+   "confidence": "medium",
+   "status": "verified"
+  },
+  {
    "date": "2026-12-19",
    "headline": "Malaysia caps instant bank transfers at RM10,000 as it raises its cyber threat level",
    "what": "After Malaysia's National Security Council said the national cyber threat level will rise to Caution on 24 December, banks and PayNet set a temporary RM10,000 limit per transaction on DuitNow Transfer, DuitNow QR and Shared ATM Network instant transfers, for all customers, from 19 December until further notice. Banking services remain available.",
@@ -40,6 +130,16 @@
    "source_label": "Joint statement by ABM, AIBIM, ADFIM and PayNet",
    "url": "https://www.abm.org.my/press-releases/banking-and-payment-services-industry-introduces-temporary-rm10000-per-transaction-limit-as-a-precautionary-step-to-keep-digital-payments-safe/",
    "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "date": "2026-12-19",
+   "headline": "Audit of 3,960 industrial control advisories: CISA's exploited list misses control-system bugs",
+   "what": "Czech researchers released data and code for a paper, still in journal review, covering 3,960 CISA industrial control advisories. Of 41 native control-system CVEs with public exploit code, none is in CISA's KEV list, against 15 of 29 for inherited IT bugs. The sample is small and the data snapshot is from 11 October 2026.",
+   "why": "Our T3 tripwire uses CISA's KEV list, so it may undercount attacks on control systems. Small sample, under review.",
+   "source_label": "Zenodo replication package (VSB, Technical University of Ostrava)",
+   "url": "https://zenodo.org/records/25422114",
+   "confidence": "medium",
    "status": "verified"
   },
   {
