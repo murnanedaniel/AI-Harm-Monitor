@@ -1,7 +1,27 @@
 {
- "updated": "2026-12-22",
+ "updated": "2026-12-23",
  "week": "2026-12-19",
  "items": [
+  {
+   "date": "2026-12-23",
+   "headline": "Insurers, Australian regulators and a Swiss canton shut or geoblock online services over the holidays",
+   "what": "Signal Iduna took its customer portal and app offline from December 22 to January 4 as a precaution, saying there was no incident. ASIC (December 23 to January 4) and AusTender (December 24 to January 3) are also paused on Australian cyber agency advice. Canton Basel-Stadt blocks access from abroad until January 4 to cut exposure to AI-driven attacks.",
+   "why": "Organisations are switching services off as a defence, mostly with no attack. Basel-Stadt names AI agents as the reason.",
+   "source_label": "iTnews Australia, with Signal Iduna notice and Basel-Stadt release",
+   "url": "https://www.itnews.com.au/news/asic-finance-to-pause-some-online-services-for-over-a-week-631249",
+   "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "date": "2026-12-23",
+   "headline": "Bank of Korea: 37 financial firms leaked data since September; post-quantum target moved to 2031",
+   "what": "On December 23 the Bank of Korea's Financial Stability Report said 37 financial firms had about 470,000 records leaked from September to late November, and about 6 billion won was transferred without authorization by early December. Some incidents used AI attack tools. Korea will move its post-quantum cryptography target for critical systems from 2035 to 2031.",
+   "why": "A central bank warning that AI-driven fears alone could pull money out of firms.",
+   "source_label": "Yonhap News (citing Bank of Korea)",
+   "url": "https://www.yna.co.kr/view/AKR20261223053100002",
+   "confidence": "high",
+   "status": "verified"
+  },
   {
    "date": "2026-12-22",
    "headline": "Australia: cyber incident reports up 70% in six months; government says AI is contributing",
@@ -10,6 +30,66 @@
    "source_label": "Prime Minister of Australia, National Cabinet communique",
    "url": "https://www.pm.gov.au/media/meeting-national-cabinet-22-december-2026",
    "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "date": "2026-12-22",
+   "headline": "Japan suspends 16 e-government filing services after unauthorised access to Mynaportal",
+   "what": "Japan's Digital Agency said on December 22 that it found unauthorized access on December 19 to the municipal e-application and company-setup systems linked to Mynaportal. It cut external links and suspended 16 listed items, including moving, passport and pension filings. No restart date is set, and the cause and any data leak are under investigation.",
+   "why": "Moving, passport and pension filings are offline with no restart date.",
+   "source_label": "Impress Watch (also K-Tai Watch and Yomiuri)",
+   "url": "https://www.watch.impress.co.jp/docs/news/2167000.html",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "date": "2026-12-22",
+   "headline": "Cyberattack disrupts Portugal's state bank; government extends a tax payment deadline",
+   "what": "Caixa Geral de Depositos, Portugal's state bank, had a cyberattack that disrupted its digital channels. It says client assets were not affected and it has no evidence customer data was compromised. Because of the problems, the government let firms pay certain tax withholdings due December 21 until December 24 without penalties.",
+   "why": "A bank outage big enough to move a national tax deadline by three days.",
+   "source_label": "RTP",
+   "url": "https://www.rtp.pt/noticias/economia/ciberataque-cgd-garante-que-patrimonio-de-clientes-nao-foi-afetado-e-fisco-dilata-prazo-para-empresas_n1787256",
+   "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "date": "2026-12-22",
+   "headline": "Ivanti suspends its cloud IT service product after credential theft; Microsoft links follow-on attacks to AI tools",
+   "what": "Ivanti suspended access to its cloud IT service management environments on December 21 after an attacker stole customer credentials. Microsoft links later attacks on Microsoft 365 tenants to a group it calls Storm-3429, which used agentic AI tools including Artex. Ivanti says it does not believe a zero-day flaw was involved, but is still investigating.",
+   "why": "One vendor's stolen credentials were used against many customers: the shared-provider risk in our stress test.",
+   "source_label": "Cybersecurity Dive",
+   "url": "https://www.cybersecuritydive.com/news/ivanti-suspends-itsm-cloud-services-ai-attacker-steals-creden/886566/",
+   "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "date": "2026-12-22",
+   "headline": "METR: Anthropic's monitoring blocked 15% of simulated rogue-agent attacks; humans saw 2%",
+   "what": "METR published an assessment on December 22 of Anthropic's internal agent oversight. It injected 861 realistic simulated attack trajectories into the production monitoring pipeline. Blocking classifiers stopped 15 percent, 2 percent reached human reviewers, and none were escalated. It also found nearly all agent ensembles ran as root and could change their own scaffolds.",
+   "why": "An outside audit of a frontier lab's internal agent controls found big gaps. Simulated attacks, not real ones.",
+   "source_label": "METR",
+   "url": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "date": "2026-12-22",
+   "headline": "Incident response firms report AI-assisted attacks outstripping their capacity",
+   "what": "Bloomberg, via SiliconANGLE on December 22, reports incident response firms are overwhelmed by AI-assisted attacks. Palo Alto Networks gets over 50 AI-related calls a day, LevelBlue requests are up fivefold since September, and CrowdStrike counts 457 AI-assisted intrusions in November, up from 42 in September. An industry adviser says some firms are turning away clients.",
+   "why": "CrowdStrike counted 457 AI-assisted intrusions in November, up from 42 in September. The capacity claim rests on one adviser.",
+   "source_label": "SiliconANGLE, citing Bloomberg",
+   "url": "https://siliconangle.com/2026/12/22/incident-response-firms-turn-away-clients-as-ai-powered-cyberattacks-outstrip-capacity/",
+   "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "date": "2026-12-22",
+   "headline": "Cloudflare: incident response calls up 3,000% since 1 December",
+   "what": "On December 22 Cloudflare said its incident response unit has seen a 3,000 percent rise in incident response calls since December 1, and that attackers using agentic frameworks are targeting staging and test sites, including numbered pull-request preview URLs. It announced Autonomous WAF, a defense tool, in closed beta for Enterprise customers.",
+   "why": "A big infrastructure provider sees a sudden surge, with attackers probing test and preview sites.",
+   "source_label": "Cloudflare Blog",
+   "url": "https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/",
+   "confidence": "high",
    "status": "verified"
   },
   {
@@ -90,6 +170,26 @@
    "source_label": "US Department of Justice press release, plus Krebs on Security and iTnews (Reute",
    "url": "https://www.justice.gov/opa/pr/two-members-shinyhunters-hacking-group-and-founders-breachforums-indicted",
    "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "date": "2026-12-21",
+   "headline": "France's cyber crisis centre tells organisations to be ready to cut systems off from the internet fast",
+   "what": "On December 21, France's cyber crisis coordination centre (ANSSI, COMCYBER, DGA, DGSE, DGSI) warned that AI-driven offensive tools such as Artex are driving more mass compromises, and that exploitation can start within hours of a patch. It urged organisations to be able to isolate systems from the internet quickly and to plan for forced shutdowns.",
+   "why": "Five French agencies say AI tools mean exploitation can start within hours of a patch.",
+   "source_label": "CERT-FR (ANSSI) report CERTFR-2026-CTI-011",
+   "url": "https://cert.cyber.gouv.fr/uploads/CERTFR-2026-CTI-011.pdf",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "date": "2026-12-21",
+   "headline": "Anthropic: Claude Opus 5.6 achieved full code execution in 99% of browser exploit attempts",
+   "what": "Anthropic's December 21 system card says Opus 5.6 achieved full code execution in 99.27 percent of 410 Chrome V8 exploit attempts, and Sonnet 5.6 in 90.98 percent. Outside testers got round its cyber safeguards by splitting tasks across separate conversations. Separately, Anthropic found attackers could trigger fallback to older models over 99.5 percent of the time in prompt-injection tests.",
+   "why": "Outside testers got round its cyber safeguards by splitting tasks across separate chats.",
+   "source_label": "Anthropic system card for Claude Opus 5.6 and Sonnet 5.6",
+   "url": "https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf",
+   "confidence": "high",
    "status": "verified"
   },
   {
