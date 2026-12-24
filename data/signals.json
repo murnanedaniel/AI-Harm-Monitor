@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23",
+ "updated": "2026-12-24",
  "week": "2026-12-19",
  "items": [
   {
@@ -20,6 +20,46 @@
    "source_label": "Yonhap News (citing Bank of Korea)",
    "url": "https://www.yna.co.kr/view/AKR20261223053100002",
    "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "date": "2026-12-23",
+   "headline": "Microsoft: an AI attack tool probed 25 financial firms for about $30 in AI fees",
+   "what": "Microsoft studied hundreds of attacker servers left open online. One CyberStrikeAI server made over 17,000 AI model calls against 25 financial-institution hostnames in under five days, costing about $30 in AI fees (roughly $1.20 each). A separate ARTEX server's own task summary claimed 19.25 million records exported.",
+   "why": "Attack costs are falling to about a dollar per target. Figures come from one exposed attacker server.",
+   "source_label": "Microsoft Security Research and Threat Intelligence blog",
+   "url": "https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/",
+   "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "date": "2026-12-23",
+   "headline": "Ransomware knocks out a cancer radiotherapy machine at a Brazilian public hospital",
+   "what": "A ransomware attack on Sunday 20 December hit a computer running a radiotherapy linear accelerator at the Unicamp women's hospital (Caism) in Campinas, Brazil. Sessions planned for 21 to 23 December were rescheduled. The hospital says it restored the system from backups and found no data loss or leak.",
+   "why": "Direct harm to patient care: treatment sessions were moved for three days.",
+   "source_label": "G1 Campinas (Rede Globo), confirmed by Diario Campineiro",
+   "url": "https://g1.globo.com/sp/campinas-regiao/noticia/2026/12/23/ataque-hacker-afeta-equipamento-de-radioterapia-da-unicamp-e-pacientes-tem-sessoes-remarcadas.ghtml",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "date": "2026-12-23",
+   "headline": "Singapore raises its national cyber alert level; incidents since September triple the earlier average",
+   "what": "Singapore's cyber agency raised its national cyber threat alert level to heightened from 21 December. It says reported incidents since September ran at three times the January to August average. It says AI lowers the cost and skill needed to attack, and notes overseas attacks on operational technology, including European refrigeration systems.",
+   "why": "Another government moving to a higher alert. CSA links the rise to AI without showing it caused it.",
+   "source_label": "Cyber Security Agency of Singapore open letter, with CNA and Business Times for ",
+   "url": "https://www.csa.gov.sg/news-events/press-releases/open-letter-from-the-commissioner-of-cybersecurity-to-leaders-of-organisations-in-singapore-on-the-cyber-threat/",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "date": "2026-12-23",
+   "headline": "Alberta takes about 100 government systems offline after a breach of up to 350,000 people",
+   "what": "Alberta took about 100 government systems offline as a precaution after a data breach reported on 12 December. Up to about 350,000 people may be affected, and roughly 500 GB was stolen. Officials say real and fake records are mixed, which slows notifying people. Names, health numbers and social insurance numbers may be exposed.",
+   "why": "Mixed real and test records are slowing work out who to notify.",
+   "source_label": "CBC News (alberta.ca confirms the 350,000 and data types)",
+   "url": "https://www.cbc.ca/news/canada/calgary/alberta-province-data-breach-cyber-security-9.7473839",
+   "confidence": "medium",
    "status": "verified"
   },
   {
@@ -90,6 +130,46 @@
    "source_label": "Cloudflare Blog",
    "url": "https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/",
    "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "date": "2026-12-22",
+   "headline": "Anthropic's open-source scanner: maintainers patched 21,337 reported issues",
+   "what": "Anthropic says 594 open-source projects joined its opt-in OSS Scanner. By 15 December it had sent 85,077 reports, and maintainers have patched 21,337 scanner-reported issues. Anthropic puts API cost at about $550 per high or critical report. Its patches were reverted less often than maintainer patches (0.5% against 2.3%), with caveats about bias.",
+   "why": "AI bug-finding is also feeding defence. Its patches were reverted less often than human ones, with caveats.",
+   "source_label": "Anthropic Frontier Red Team, \"OSS Scanner: Early results and updates\"",
+   "url": "https://www.anthropic.com/research/oss-scanner-dec-2026",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "date": "2026-12-22",
+   "headline": "Basware breach stops invoice processing at Finnish public agencies and Ramirent",
+   "what": "A breach at Finnish invoicing provider Basware, reported to customers on 21 and 22 December, took its systems out of use. Ramirent, Metsähallitus and Oma Häme say invoice processing and payments are delayed, with no recovery date. Basware reported unauthorised access to customer data and is investigating what was taken.",
+   "why": "A shared-supplier failure: one invoicing provider down halts payments at many organisations.",
+   "source_label": "Ramirent customer notice, with Metsähallitus and Oma Häme notices",
+   "url": "https://www.ramirent.com/stories/security-incident-at-our-service-provider-basware/",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "date": "2026-12-22",
+   "headline": "AI agent used to break into several game download sites and plant a data stealer",
+   "what": "Censys and the Vimm's Lair community report an attacker used an AI agent to break into six game and software download sites, including Vimm's Lair, where download pages were changed to serve MopsStealer, a data stealer and remote access trojan. Secondary reports say about 129,000 pages were altered.",
+   "why": "An AI-run intrusion turning popular download sites into malware distribution.",
+   "source_label": "Vimm's Lair incident thread (community post pointing to the Censys write-up); Ce",
+   "url": "https://vimm.net/bbs/?Post=40775",
+   "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "date": "2026-12-22",
+   "headline": "Internet-wide scan finds 1.16 million exposed gRPC endpoints; many test systems answered without credentials",
+   "what": "University researchers scanned all IPv4 addresses and found 1,161,860 internet-reachable gRPC endpoints. Of 3,953 endpoints running 14 private-intended applications, 1,171 (29.6%) accepted a read-only test call without credentials. Targeted scans found 2,021 Temporal and 833 etcd servers apparently open. The paper was posted on arXiv on 22 December.",
+   "why": "A large pool of easy targets for automated attacks. Not peer reviewed.",
+   "source_label": "arXiv 2612.36058, \"Beyond the Trust Boundary\" (Maryland and UC Santa Barbara)",
+   "url": "https://arxiv.org/abs/2612.36058",
+   "confidence": "medium",
    "status": "verified"
   },
   {
@@ -190,6 +270,26 @@
    "source_label": "Anthropic system card for Claude Opus 5.6 and Sonnet 5.6",
    "url": "https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf",
    "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "date": "2026-12-21",
+   "headline": "OpenAI says its GPT-Ada model meets its Critical cybersecurity threshold",
+   "what": "OpenAI's GPT-Ada system card says the model meets OpenAI's Critical cybersecurity threshold. In OpenAI's tests it reached 95.0% on Chrome renderer code execution (flaws disclosed June to August 2026) and 89.4% on a UK AISI vulnerability-finding suite near its ceiling. Access is limited to invited enterprises.",
+   "why": "The first OpenAI model at its top cyber risk level. Limited to invited enterprises for now.",
+   "source_label": "OpenAI Deployment Safety Hub, addendum to GPT-6.3 Astra system card",
+   "url": "https://deploymentsafety.openai.com/gpt-ada",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "date": "2026-12-21",
+   "headline": "Kaspersky: iPhone spy exploit kits now used by criminals to steal crypto and accounts",
+   "what": "Kaspersky reports criminals using the Coruna and DarkSword iPhone exploit kits, first built for spying, against ordinary users running older iOS. Opening a malicious web page can infect a phone with no click. Targets include six crypto wallets plus Instagram and Telegram accounts. Kaspersky has not published victim numbers, and Apple has patched the flaws.",
+   "why": "Spyware-grade tools moving to ordinary crime. Hits older iOS only; Apple has patched the flaws.",
+   "source_label": "Kaspersky press release, with ITmedia (Japanese) for the patch detail",
+   "url": "https://www.kaspersky.com/about/press-releases/kaspersky-uncovers-iphone-attacks-using-coruna-and-darksword-to-steal-cryptocurrency-and-hijack-instagram-and-telegram-accounts",
+   "confidence": "medium",
    "status": "verified"
   },
   {
