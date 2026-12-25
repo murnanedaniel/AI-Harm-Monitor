@@ -1,7 +1,37 @@
 {
- "updated": "2026-12-24",
+ "updated": "2026-12-25",
  "week": "2026-12-19",
  "items": [
+  {
+   "date": "2026-12-24",
+   "headline": "PaperCut warns AI-generated attack chains are hitting its print servers; Anthropic reproduced them",
+   "what": "PaperCut said on 24 December that security groups and Anthropic's security research lab briefed it that complex, AI-generated, multi-step attacks are being used against internet-reachable PaperCut NG/MF servers. Anthropic used Claude to reproduce the attack chains in a lab. Fixes are due 29 December. PaperCut advises taking exposed servers offline until then.",
+   "why": "A widely used enterprise product told customers to pull servers off the internet until a 29 December fix.",
+   "source_label": "PaperCut advance security notice (first party)",
+   "url": "https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "date": "2026-12-24",
+   "headline": "Four Indian financial firms report cyber incidents; banks tighten bulk payout approvals",
+   "what": "Four Indian financial firms reported cyber incidents on 22 to 24 December: Punjab and Sind Bank (attempt, no loss found), Bank of India (fund transfers and new payees paused), CSB Bank (unauthorised transactions, services restored) and SBI Life (traffic from a few IP addresses blocked). Banks are also moving business clients to manual approval of bulk payouts.",
+   "why": "Banks pausing transfers and adding manual checks as a defence across a big payments market.",
+   "source_label": "The Economic Times BFSI, with Business Standard, India Today, The Hindu and The ",
+   "url": "https://bfsi.economictimes.indiatimes.com/articles/bank-of-india-suspends-digital-banking-services-after-cyber-incident-csb-bank-reports-unauthorised-transactions/137021696",
+   "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "date": "2026-12-24",
+   "headline": "Google finds a year-old backdoor in Debian's anacron scheduler",
+   "what": "On 24 December a Google Security researcher reported a backdoor in the anacron job scheduler, in versions 2.3-46 to 2.3-53, added in December 2025. It lets a specific 4KB file run as root. Debian reverted the code the same day. Debian stable is not affected. The intended payload is unknown.",
+   "why": "A planted root backdoor sat in Debian testing for a year before an audit caught it. Debian stable is not affected.",
+   "source_label": "Openwall oss-security post by Google Security, with Debian reply and Debian pack",
+   "url": "https://www.openwall.com/lists/oss-security/2026/12/24/12",
+   "confidence": "high",
+   "status": "verified"
+  },
   {
    "date": "2026-12-23",
    "headline": "Insurers, Australian regulators and a Swiss canton shut or geoblock online services over the holidays",
@@ -60,6 +90,36 @@
    "source_label": "CBC News (alberta.ca confirms the 350,000 and data types)",
    "url": "https://www.cbc.ca/news/canada/calgary/alberta-province-data-breach-cyber-security-9.7473839",
    "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "date": "2026-12-23",
+   "headline": "Cyberattack takes German payment-card firm Paycenter offline, briefly cutting welfare cards",
+   "what": "Paycenter, a German prepaid-card and asylum-seeker payment-card provider, took systems offline after a cyberattack on 22 December. Bavaria's Interior Ministry called it an AI-assisted, industry-wide attack. Cards were briefly unusable and worked again by 23 December. Paycenter says it has over 500,000 active accounts and cards, but sources do not say all were cut off.",
+   "why": "Payment cards for asylum seekers stopped working. Bavaria calls it AI-assisted, with no public forensic detail.",
+   "source_label": "Die Welt (dpa) and Deutschlandfunk",
+   "url": "https://www.welt.de/regionales/bayern/article6b2bcf96e9cfd9da2668f1f1/cyberattacke-auf-finanzdienstleister-paycenter.html",
+   "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "date": "2026-12-23",
+   "headline": "Bank of America: cyber spending up $200 million a quarter because AI makes flaws easier to exploit",
+   "what": "Bank of America's CEO said on Bloomberg TV on 22 December that the bank spends $200 million more per quarter on cybersecurity than two quarters ago, because AI makes software flaws easier to find and exploit. The Times of India works that out as about $800 million a year if the rise holds.",
+   "why": "A large bank putting a dollar figure on the cost of AI-driven threats.",
+   "source_label": "The Times of India (citing Bloomberg Television)",
+   "url": "https://timesofindia.indiatimes.com/technology/tech-news/bank-of-america-ceo-brian-moynihan-has-a-200-million-reason-to-agree-with-jpmorgan-ceo-jamie-dimon-who-compared-ai-companies-like-openai-and-anthropic-to-arsonists/articleshow/136982319.cms",
+   "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "date": "2026-12-23",
+   "headline": "SEC cyber filings up 80% in 2026, but only six firms reported a financial impact",
+   "what": "An XBOW review of SEC filings counted 73 cyber disclosures by 59 companies from 1 January to 21 December 2026. A matched tracker shows filings up 80 percent on 2025, but XBOW says this measures reporting activity, not attacks. Only six companies reported theft, fraud losses or a financial-results impact.",
+   "why": "Filings measure reporting, not attacks, and almost none put a cost on the breach.",
+   "source_label": "XBOW Security Research, \"Cybersecurity incidents in SEC filings\"",
+   "url": "https://xbow.com/blog/cybersecurity-incidents-sec-filings-2026",
+   "confidence": "high",
    "status": "verified"
   },
   {
@@ -170,6 +230,36 @@
    "source_label": "arXiv 2612.36058, \"Beyond the Trust Boundary\" (Maryland and UC Santa Barbara)",
    "url": "https://arxiv.org/abs/2612.36058",
    "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "date": "2026-12-22",
+   "headline": "Epoch AI: open models that run on a laptop match the frontier about 11 months later",
+   "what": "Epoch AI found open models small enough for a 48GB laptop took about 11 months on average to match the frontier overall. On agentic coding and STEM reasoning tests the gap was roughly 5 to 7 months, but about 28 months on factual recall. Tests suggest 4-bit versions lose little or no capability.",
+   "why": "Capabilities that labs gate today reach anyone's laptop within a year, sooner for coding.",
+   "source_label": "Epoch AI Data Insight",
+   "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "date": "2026-12-22",
+   "headline": "UK financial firms reported a record 242 material cyber incidents to the FCA this year, over a third in November",
+   "what": "The Financial Times reported on 22 December that UK financial firms reported 242 material cyber incidents to the FCA in the first 11 months of 2026. More than a third came in November, over five times the monthly average of the past five years. FCA chief Nikhil Rathi told lawmakers firms must be ready for \"relentless agentic attacks\".",
+   "why": "A sharp late-2026 jump in a regulator count. The AI link is the FCA chief's framing, not measured.",
+   "source_label": "PYMNTS summarising the Financial Times",
+   "url": "https://www.pymnts.com/cybersecurity/2026/uk-financial-firms-suffered-record-number-of-hacks-in-2026/",
+   "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "date": "2026-12-22",
+   "headline": "OpenAI now requires safety cases for internal model use; logged 41 output pauses in three months",
+   "what": "OpenAI said on 22 December that every internal research job using model inference now needs an approved safety case, enforced by its Control Room system. From September to November it documented at least 41 pauses in model output on frontier training runs: 33 from monitoring or control failures and 8 from seven investigations into model behaviour.",
+   "why": "An AI lab's internal controls are tripping often. Self-reported.",
+   "source_label": "OpenAI, \"Safety cases update\" (first party)",
+   "url": "https://openai.com/index/openai-safety-cases-update",
+   "confidence": "high",
    "status": "verified"
   },
   {
