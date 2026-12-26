@@ -1,7 +1,27 @@
 {
- "updated": "2026-12-25",
+ "updated": "2026-12-26",
  "week": "2026-12-19",
  "items": [
+  {
+   "date": "2026-12-25",
+   "headline": "Japan: Mynaportal breach may have exposed data on about 300,000 people",
+   "what": "Japan's Digital Agency said on December 25 that unauthorized access to two Mynaportal services may have exposed data on about 300,000 people, including about 9,000 My Numbers and 11,000 bank account numbers. Yomiuri calls it the first such leak since 2017. The prime minister asked for study of a 2027 active cyber defense bill.",
+   "why": "Japan's national ID portal, including about 9,000 My Numbers and 11,000 bank account numbers. Figures may change.",
+   "source_label": "Digital Agency of Japan",
+   "url": "https://www.digital.go.jp/press/20261225_01",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "date": "2026-12-25",
+   "headline": "South Korea: customs website hack exposed about 860,000 travellers; Naver Cloud reports a public-sector breach",
+   "what": "South Korea's customs service said on December 25 that a hack of its traveler declaration website, judged to involve AI, exposed names, birth dates and partial passport numbers of about 860,000 people. Separately, Naver Cloud said some public-sector customers' administrator emails and phone numbers were exposed in its Kubernetes service. The AI role is a judgment, not confirmed.",
+   "why": "Customs judges AI was involved, pending forensic work.",
+   "source_label": "Dong-A Ilbo (customs); Boannews (Naver Cloud)",
+   "url": "https://www.donga.com/news/Economy/article/all/20261225/135266522/1",
+   "confidence": "high",
+   "status": "verified"
+  },
   {
    "date": "2026-12-24",
    "headline": "PaperCut warns AI-generated attack chains are hitting its print servers; Anthropic reproduced them",
@@ -30,6 +50,56 @@
    "source_label": "Openwall oss-security post by Google Security, with Debian reply and Debian pack",
    "url": "https://www.openwall.com/lists/oss-security/2026/12/24/12",
    "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "date": "2026-12-24",
+   "headline": "Bangladesh Bank orders banks to trace losses and repay customers after attacks on 14 institutions",
+   "what": "Bangladesh Bank named 14 institutions as attacked or at risk and found servers down at 13 after checks at about 40 banks. Most lost customer money, Krishi Bank the most at about Tk 27 crore. Banks must audit losses and repay customers hurt by bank weaknesses. The bank's early view is that AI was used.",
+   "why": "A central bank making banks cover customer losses. Its view that AI was used is early and unpublished.",
+   "source_label": "The Daily Star",
+   "url": "https://www.thedailystar.net/news/bangladesh/news/banks-nbfis-ordered-trace-losses-repay-clients-4368131",
+   "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "date": "2026-12-24",
+   "headline": "Singapore: NHG Health breach exposed data on about 1.1 million people",
+   "what": "Singapore's NHG Health and Synapxe said on December 24 that about 1.1 million people's names, ID numbers, contact details, ages and administrative chronic-disease codes were accessed without permission, on three occasions in August and September. Medical records were held separately and not accessed. The health minister suspects AI tools were used, but this is not confirmed.",
+   "why": "A large health-system breach that looked like normal use. The minister suspects AI tools, unconfirmed.",
+   "source_label": "Channel NewsAsia",
+   "url": "https://www.channelnewsasia.com/singapore/nhg-cybersecurity-incident-personal-data-synpaxe-6735791",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "date": "2026-12-24",
+   "headline": "France shuts an Interior Ministry messaging system and opens a foreign-power intrusion probe",
+   "what": "France's Interior Ministry shut down Hesperis, which gives mostly administrative staff phone and email access, after suspicious connections were detected. Paris prosecutors opened a probe into intrusion on behalf of a foreign power; origin and scale are not yet known. Online fine payments were separately paused after about 2.7 million fine records were posted online.",
+   "why": "A national ministry system taken down; online fine payments also paused after a separate leak.",
+   "source_label": "Anadolu Agency (AFP-based report not accessible)",
+   "url": "https://aa.com.tr/fr/france/france-enqu%C3%AAte-ouverte-apr%C3%A8s-la-d%C3%A9tection-de-connexions-malveillantes-au-minist%C3%A8re-de-l-int%C3%A9rieur/4170039",
+   "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "date": "2026-12-24",
+   "headline": "Taiwan's Sunny Bank shuts online and mobile banking after suspected hackers opened accounts",
+   "what": "Sunny Commercial Bank in Taiwan said on December 24 that its digital account-opening platform was suspected of being used by hackers at about 3am to open accounts outside normal procedures. It shut digital account opening, online banking and the mobile app. It found no customer losses or data leaks so far, and the regulator received a major incident report.",
+   "why": "Another bank pulling its digital channels. No customer losses found so far.",
+   "source_label": "Anue (TWSE material filing text)",
+   "url": "https://news.cnyes.com/news/id/6704216",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "date": "2026-12-24",
+   "headline": "Study: AI coding agents in GitHub workflows ran unreviewed scripts in about four in ten runs",
+   "what": "A single-author preprint on 12,646 public GitHub Agentic Workflows runs found that in about four in ten, the AI coding agent ran a program it wrote or fetched and left out of its submitted changes. In a lab test, such code leaked a decoy secret without triggering the built-in threat detector. The paper is not peer reviewed.",
+   "why": "A blind spot where agent-written code runs without review. Lab demo only, not peer reviewed.",
+   "source_label": "arXiv 2612.41217 (Igor Santos-Grueiro)",
+   "url": "https://arxiv.org/abs/2612.41217",
+   "confidence": "medium",
    "status": "verified"
   },
   {
@@ -120,6 +190,36 @@
    "source_label": "XBOW Security Research, \"Cybersecurity incidents in SEC filings\"",
    "url": "https://xbow.com/blog/cybersecurity-incidents-sec-filings-2026",
    "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "date": "2026-12-23",
+   "headline": "Shadowserver: under 0.02% of 406,697 exploit attempts on a new web flaw came from tagged AI tools",
+   "what": "Shadowserver's honeypots logged 406,697 attempts to exploit the NemesIIS ASP.NET flaw (CVE-2026-142748) over 12 days to December 20. Only 75, under 0.02 percent, came from sources tagged as AI attack tools, and none ran system commands. At least 687,541 ASP.NET devices were still exposed on December 20.",
+   "why": "A useful counterweight: mass exploitation of this bug was mostly ordinary tooling, though proxies can hide AI.",
+   "source_label": "Shadowserver Foundation",
+   "url": "https://www.shadowserver.org/news/nemesiis-cve-2026-142748-nearly-2-weeks-on-a-look-back-at-the-data/",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "date": "2026-12-23",
+   "headline": "Eclypsium: 15 of 22 flaws CISA added on 16 December were in an earlier Italian alert on AI-agent attacks",
+   "what": "Eclypsium's December report found that 15 of the 22 flaws CISA added to its exploited list on December 16 had appeared in a November 23 Italian bulletin on AI-agent-assisted attacks. This shows overlap only, not that AI found those flaws. It also found 16 of 21 advisories with exploited bugs involved third-party components.",
+   "why": "Overlap, not proof AI found them, but a hint AI campaigns are hitting the bugs that end up on KEV.",
+   "source_label": "Unite.AI (summary of Eclypsium report)",
+   "url": "https://www.unite.ai/eclypsium-december-infratrust-pulse-report-ai-agent-attacks/",
+   "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "date": "2026-12-23",
+   "headline": "Hong Kong: licensed firms filed 56 cyber incident reports in 2026, up from 12",
+   "what": "Hong Kong's securities regulator said licensed firms filed 56 cyber incident reports in 2026 through December 21, up from 12 in 2025, with estimated client and broker losses of about HK$100 million. Firms must report suspected unauthorized trades within 12 hours. Crypto brokers offering withdrawals must meet security standards or end the service in an orderly way.",
+   "why": "A near fivefold rise at a major financial centre, with about HK$100 million in estimated losses.",
+   "source_label": "International Business Times",
+   "url": "https://mx.ibtimes.com/hong-kong-brokers-cybersecurity-patch-deadline-8668",
+   "confidence": "medium",
    "status": "verified"
   },
   {
