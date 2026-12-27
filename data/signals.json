@@ -1,7 +1,47 @@
 {
- "updated": "2026-12-26",
+ "updated": "2026-12-27",
  "week": "2026-12-19",
  "items": [
+  {
+   "date": "2026-12-27",
+   "headline": "Singapore police and cyber agency say recent breaches involved AI attack tools including ARTEX",
+   "what": "On 27 December Singapore's police and cyber agency said recent data breaches involved AI-enabled tools, including ARTEX, CyberStrikeAI and Cairn, believed used by overseas actors. They said weaknesses abused included exposed credentials, misconfigurations and exposed APIs. Police have identified individuals who may be linked to some attacks. Investigations continue.",
+   "why": "Official attribution of real breaches to AI attack frameworks, the kind T8 would need in 2027.",
+   "source_label": "Channel NewsAsia",
+   "url": "https://www.channelnewsasia.com/singapore/data-breaches-singapore-involved-ai-enabled-tools-including-aofs-spf-csa-6738081",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "date": "2026-12-26",
+   "headline": "PointClickCare takes its nursing-home records platform offline after a security incident",
+   "what": "PointClickCare took its Senior Care EHR platform offline on 25 December after detecting suspicious activity. On 26 December it confirmed a security incident and began phased restoration, saying the platform was back online that night. Nursing homes were told to use downtime procedures. The cause has not been disclosed.",
+   "why": "One vendor down sends nursing homes across North America to downtime procedures, including medication systems.",
+   "source_label": "PointClickCare SaaS Service Status",
+   "url": "https://status.pointclickcare.com/",
+   "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "date": "2026-12-26",
+   "headline": "Rajasthan shuts many government websites over a suspected ransomware threat",
+   "what": "Rajasthan took many government websites offline from 24 December after spotting signs of a suspected ransomware threat at its state data centre. Cooperative banking at 29 district banks, the apex bank and nearly 10,000 societies was disrupted, hitting crop loans, and online property registration stalled. Officials say no data was stolen. Restoration began 26 December.",
+   "why": "Crop loans for lakhs of farmers and online property registration stalled. Officials say no data was stolen.",
+   "source_label": "The Hindu",
+   "url": "https://www.thehindu.com/news/national/rajasthan/several-rajasthan-govt-websites-remain-inaccessible-amid-suspected-ransomware-threat/article71858535.ece",
+   "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "date": "2026-12-26",
+   "headline": "Report: hackers used AI tools against accounts linked to 50+ Chinese payment firms",
+   "what": "Caixin, via Zaobao and citing industry sources, reports that hackers used AI tools against settlement accounts linked to more than 50 Chinese third-party payment firms, taking millions of yuan from one. Kingdee advised pausing direct bank-linked payments, and banks reportedly received a central-bank alert. Unconfirmed officially.",
+   "why": "If confirmed, a large AI-assisted payments campaign. Single report, anonymous sources.",
+   "source_label": "Lianhe Zaobao (reporting Caixin)",
+   "url": "https://www.zaobao.com.sg/en/news/china/hackers-use-ai-target-more-50-payment-firms-china-report",
+   "confidence": "medium",
+   "status": "verified"
+  },
   {
    "date": "2026-12-25",
    "headline": "Japan: Mynaportal breach may have exposed data on about 300,000 people",
@@ -20,6 +60,26 @@
    "source_label": "Dong-A Ilbo (customs); Boannews (Naver Cloud)",
    "url": "https://www.donga.com/news/Economy/article/all/20261225/135266522/1",
    "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "date": "2026-12-25",
+   "headline": "Coinbase loses an estimated $80 to $86 million of its own funds to a Christmas Day deposit bug",
+   "what": "On 25 December attackers exploited a bug in Coinbase's deposit handling and took corporate funds, mostly USDC. Coinbase called it a small amount of corporate cash and said customers were unaffected. On-chain analysts estimate $80 million to about $86 million, which Coinbase has not confirmed. The attacker swapped the funds through CoW Protocol.",
+   "why": "A large crypto theft; customers unaffected. Figures are on-chain estimates.",
+   "source_label": "BleepingComputer (page blocked by bot challenge; figures cross-checked in severa",
+   "url": "https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/",
+   "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "date": "2026-12-25",
+   "headline": "Backdoored releases of the AdalFlow AI library stole secrets for about two hours",
+   "what": "A security firm's Q4 report counts 6,448,705 package releases across 14 ecosystems and 95 incidents. It describes nine malicious adalflow releases (1.1.5 to 1.1.13) pushed on 24 December. Public advisories appeared about two to under three hours later. The malware fetched instructions through PyPI metadata.",
+   "why": "Malicious package releases now reach users before advisories go out.",
+   "source_label": "Phended Security Research, Q4 2026 report (corroborated by StepSecurity via sear",
+   "url": "https://phended.com/research/q4-2026-supply-chain-threat-report",
+   "confidence": "medium",
    "status": "verified"
   },
   {
@@ -100,6 +160,46 @@
    "source_label": "arXiv 2612.41217 (Igor Santos-Grueiro)",
    "url": "https://arxiv.org/abs/2612.41217",
    "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "date": "2026-12-24",
+   "headline": "Orlando Health: cyberattack linked to the AI tool ARTEX puts hospitals on paper",
+   "what": "Orlando Health took select IT systems offline on 20 December after a cyberattack. On 24 December it said it was defending against ARTEX, an AI-enabled hacking tool. Staff used paper workflows, with government approval for watermarked paper prescriptions, and Epic supplied 400 Chromebooks. Emergency rooms stayed open.",
+   "why": "A US hospital system naming an AI attack tool itself. Emergency rooms stayed open.",
+   "source_label": "BleepingComputer (page blocked by bot challenge; read via search summaries)",
+   "url": "https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/",
+   "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "date": "2026-12-24",
+   "headline": "Microsoft preprint: AI agents found 166 high or critical defects in SQL Server",
+   "what": "A Microsoft author's preprint reports an agent-based bug-finding workflow on SQL Server. Over 47 runs it classified 166 confirmed defects for filing, 127 High and 39 Critical, of which 21 used a security exception. 94 percent were old faults, not recent regressions. It is an observational study, not peer reviewed.",
+   "why": "AI bug hunting at scale inside a major vendor, mostly in old code. Not peer reviewed.",
+   "source_label": "arXiv:2612.40654 (Leeka, Microsoft)",
+   "url": "https://arxiv.org/abs/2612.40654",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "date": "2026-12-24",
+   "headline": "Canada advises households to hold 72 hours of cash; Bank of Canada sees unusual demand for notes",
+   "what": "Canada's government encouraged households to hold a small cash reserve, enough for 72 hours of essentials, amid a wave of cyberattacks. The Bank of Canada says demand for bank notes is unusually high but it has enough cash. Some customers report banks limiting withdrawals.",
+   "why": "A G7 government preparing the public for cyber-driven payment outages.",
+   "source_label": "CityNews / Canadian Press",
+   "url": "https://toronto.citynews.ca/2026/12/24/bank-of-canada-says-theres-enough-cash-to-go-around-as-withdrawal-demand-jumps/",
+   "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "date": "2026-12-24",
+   "headline": "RektDB: public trackers miss about 29% of blockchain attacks",
+   "what": "University of British Columbia researchers built RektDB from 5 public databases and 30 X accounts: 2,050 attacks with over $11 billion in reported losses (median $200,000). About 29 percent appeared only on X, so the databases missed them. The best single source covered 41 percent. Business-logic and access-control flaws are now the most common.",
+   "why": "Our crypto counts likely undercount. Over $11 billion in reported losses across 2,050 attacks.",
+   "source_label": "arXiv:2612.40408 (Xi, Wang, Pattabiraman)",
+   "url": "https://arxiv.org/abs/2612.40408",
+   "confidence": "high",
    "status": "verified"
   },
   {
