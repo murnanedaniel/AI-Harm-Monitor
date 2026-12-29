@@ -1,7 +1,87 @@
 {
- "updated": "2026-12-27",
+ "updated": "2026-12-29",
  "week": "2026-12-19",
  "items": [
+  {
+   "date": "2026-12-29",
+   "headline": "South Korea's spy agency: North Korea stole a record 9.3 trillion won of crypto in 2026",
+   "what": "South Korea's spy agency said on 29 December that North Korea stole a record 9.3 trillion won of cryptocurrency in 2026, including from Binance. It said suspected AI-driven attacks hit the Foreign Ministry, Interior Ministry, Customs Service and financial firms, and that LG Energy Solution's production stopped for 87 hours. It warned of AI worms in 2027.",
+   "why": "State crypto theft at record scale, plus suspected AI attacks on ministries. AI role is suspected, not confirmed.",
+   "source_label": "The Hankyoreh (citing the NIS annual assessment)",
+   "url": "https://www.hani.co.kr/arti/politics/politics_general/1294129.html",
+   "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "date": "2026-12-29",
+   "headline": "Stolen Nightfall AI access keys used to reach customer files at Toss and Endowus",
+   "what": "Attackers used stolen access keys at US security vendor Nightfall AI to reach customer files on 24 December. Toss said data on 4,507 affiliate and partner staff was exposed. Endowus said client names, emails, broker account numbers, residency status, funding sources and invested amounts were downloaded. Endowus found no sign of account access.",
+   "why": "A security vendor's access turned against its own customers: shared-provider risk again.",
+   "source_label": "The Elec (Toss); Channel NewsAsia (Endowus)",
+   "url": "https://www.thelec.net/news/articleView.html?idxno=16787",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "date": "2026-12-29",
+   "headline": "South Korea pilots real-time hacking threat sharing across 52 large financial firms",
+   "what": "South Korea's financial regulator will start a three-month pilot on 30 December of a platform where 52 large financial firms share hacking threat information that the whole sector can view at once. It aims at AI-assisted attacks and helps smaller firms. It adds to existing regulator-issued warnings.",
+   "why": "A sector-wide defence response aimed at AI-assisted attacks.",
+   "source_label": "Yonhap News Agency",
+   "url": "https://www.yna.co.kr/view/AKR20261229083500002",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "date": "2026-12-28",
+   "headline": "Group-IB: AI agents swept every Uzbek address block and logged access to 37 systems in 16 hours",
+   "what": "Group-IB published a report on 28 December about an operator it calls CaravanCrawler. In October 2026 the operator pointed an open-source AI pentest tool at all 224 Uzbekistan address blocks and, in about 16 hours, logged access to 37 systems. The agents refused to test stolen passwords, so the operator redirected them to Exchange servers.",
+   "why": "A documented AI-agent campaign against a whole country. The agents refused one task; the operator just redirected them.",
+   "source_label": "Group-IB Threat Intelligence Blog",
+   "url": "https://www.group-ib.com/blog/caravancrawler-ai-agents-uzbekistan/",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "date": "2026-12-28",
+   "headline": "Wyoming declares a cyber emergency and brings in the National Guard",
+   "what": "Wyoming's governor declared a state of emergency on 28 December after cyberattacks on 8, 9, 20 and 25 December. Officials said some personal information of state employees and residents was taken, and that the 20 and 25 December attacks looked AI-assisted. Five National Guard cyber staff and about six CISA staff are helping. Some state websites remain offline.",
+   "why": "The fourth US state to do so. Officials judge two December attacks were AI-assisted.",
+   "source_label": "Wyoming Public Media",
+   "url": "https://www.wyomingpublicmedia.org/politics-government/2026-12-28/gordon-declares-state-of-emergency-over-cyberattacks",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "date": "2026-12-28",
+   "headline": "Marsh Re: about 65% of reinsurance clients sought more cyber cover at 1 January renewals",
+   "what": "Marsh Re (formerly Guy Carpenter) said on 28 December that about 65% of its reinsurance clients looked for more cyber cover at 1 January renewals. Cyber reinsurance capacity is tightening after years of oversupply. Overall reinsurance capital rose 5% to a record $696 billion, and median property catastrophe rates fell 15%.",
+   "why": "Reinsurers are pricing in correlated cyber risk; cyber capacity is tightening.",
+   "source_label": "Marsh Re (Guy Carpenter) press release",
+   "url": "https://www.guycarp.com/company/news-and-events/news/press-releases/Record-alternative-capital-increased-cyber-purchasing-and-declining-property-rates-characterize-January-1-reinsurance-renewals.html",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "date": "2026-12-28",
+   "headline": "Dataset: most release versions of exploited products are past vendor support",
+   "what": "A public dataset updated 28 December links 485 known exploited vulnerabilities across 67 products to vendor support dates. Of 1,605 release versions listed for those products, 1,372 (85.5%) are past end of support. For 240 entries (49.5%), the product's next supported version loses support within six months. The dataset does not say whether fixes exist.",
+   "why": "A public join of CISA's KEV list with support dates. Counts every release ever listed, so not an exposure measure.",
+   "source_label": "ReferenceSource dataset card on Hugging Face",
+   "url": "https://huggingface.co/datasets/referencesource/exploited-and-unsupported-joined",
+   "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "date": "2026-12-28",
+   "headline": "Indian banks seek more cyber insurance as about a dozen financial firms report incidents this month",
+   "what": "Bloomberg reported on 28 December that SBI, Bank of Baroda, ICICI and Axis are in talks to raise cyber insurance cover. Separately, about a dozen Indian financial firms have reported cyber incidents this month, including Axis and Saraswat Co-operative Bank, which paused its digital services. The Finance Ministry told state banks to review cyber readiness.",
+   "why": "A wave across India's financial sector. No bank attributes its incident to AI.",
+   "source_label": "Insurance Journal (Bloomberg) and The Hindu",
+   "url": "https://www.insurancejournal.com/news/international/2026/12/28/897184.htm",
+   "confidence": "medium",
+   "status": "verified"
+  },
   {
    "date": "2026-12-27",
    "headline": "Singapore police and cyber agency say recent breaches involved AI attack tools including ARTEX",
@@ -10,6 +90,26 @@
    "source_label": "Channel NewsAsia",
    "url": "https://www.channelnewsasia.com/singapore/data-breaches-singapore-involved-ai-enabled-tools-including-aofs-spf-csa-6738081",
    "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "date": "2026-12-27",
+   "headline": "HaloPSA takes all hosted customers offline overnight after a public exploit",
+   "what": "A researcher published a working attack on HaloPSA, an IT service management tool, on 27 December. The vendor took all hosted customers offline from about 22:37 UTC and had them back, patched, by 06:25 UTC on 28 December. Huntress saw exploitation against one organisation. No CVE number had been assigned.",
+   "why": "An IT service tool used by many managed service firms, shut for eight hours to patch.",
+   "source_label": "Huntress",
+   "url": "https://www.huntress.com/blog/halo2shell-halopsa",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "date": "2026-12-27",
+   "headline": "40C3 talk: open tool strips refusals from open AI models for hacking tasks",
+   "what": "At the 40C3 conference on 27 December, researcher Gabriela Bogk presented open-source software that switches off refusals in open AI models while they run. By her own tests, DeepSeek V4.1-Flash answered 98.1% of 107 held-out hacking prompts, up from 30.8%. GLM-5.3 answered 93.4% of 500 security tasks, up from 73.0%. She is not releasing the modified model files.",
+   "why": "Safety training in open models can be removed cheaply. The speaker's own tests, framed as defender research.",
+   "source_label": "40C3 slide deck (PDF) and media.ccc.de talk page",
+   "url": "https://media.ccc.de/v/40c3-2617-we-don-t-need-mythos-we-have-mythos-at-home-ablating-frontier-moe-llm-models-for-security-research",
+   "confidence": "medium",
    "status": "verified"
   },
   {
