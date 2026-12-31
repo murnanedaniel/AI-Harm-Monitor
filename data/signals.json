@@ -1,7 +1,57 @@
 {
- "updated": "2026-12-29",
+ "updated": "2026-12-31",
  "week": "2026-12-19",
  "items": [
+  {
+   "date": "2026-12-31",
+   "headline": "Woolworths: December cyber incidents cut sales by about A$1 billion",
+   "what": "Woolworths told the stock exchange on 31 December that its December cyber incidents cut group sales by about A$1.0 billion between 8 and 30 December. It expects core retail systems back by the end of January and Australian online shopping back before then. It will give the half-year financial impact in February.",
+   "why": "Australia's largest supermarket chain, with core systems not back until end of January. Profit impact due in February.",
+   "source_label": "Woolworths Group ASX announcement (read directly)",
+   "url": "https://announcements.asx.com.au/asxpdf/20261231/pdf/078ch9sbwxfsw7.pdf",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "date": "2026-12-30",
+   "headline": "Italy: 1,422 cyber incidents with confirmed impact in Q4, against 137 a year earlier",
+   "what": "Italy's government said it recorded 1,422 cyber incidents with confirmed impact between 1 October and 28 December 2026, against 137 a year earlier. Exploiting software flaws rose from 7.1% to 60.6% of cases, and officials said AI contributes. Italy's privacy regulator reported over 2,800 data breach notifications since 1 November, more than in all of 2025.",
+   "why": "A tenfold rise in an official count, with flaw exploitation now 61% of cases. The government says AI contributes.",
+   "source_label": "Italian Presidency of the Council of Ministers (Palazzo Chigi note); Garante Pri",
+   "url": "https://www.governo.it/en/node/33382",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "date": "2026-12-30",
+   "headline": "US agencies tell organisations to move off common public-key algorithms faster, citing frontier lab maths findings",
+   "what": "On 30 December five US agencies named algorithms to move to post-quantum cryptography faster, citing maths findings by US frontier labs: DSA, deprecated Diffie-Hellman groups, pairing-based cryptography, and prime-field elliptic curves other than P-384 or P-521 (such as P-256 and Ed25519). The UK NCSC backed the advice and repeated its 2031 priority date.",
+   "why": "The US government treating widely used encryption, including P-256 and Ed25519, as at risk now.",
+   "source_label": "NIST (joint statement by ODNI, ONCD, NSA, CISA, NIST); UK NCSC statement",
+   "url": "https://www.nist.gov/news-events/news/2026/12/usg-follow-joint-statement-post-quantum-cryptography",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "date": "2026-12-30",
+   "headline": "RS Group: cyberattack revenue hit unlikely to exceed £100 million",
+   "what": "RS Group said on 30 December that a cyber incident hit its Europe, Middle East, Africa and Asia Pacific operations. Websites are restored and warehouses stayed open. It expects some customer disruption in its fourth quarter and says the one-off revenue impact is unlikely to exceed £100 million. It expects profit toward the low end of forecasts, before insurance.",
+   "why": "A large UK distributor putting a ceiling near our $100M threshold. Profit effect not yet given.",
+   "source_label": "RS Group RNS via Investegate (read directly)",
+   "url": "https://www.investegate.co.uk/announcement/rns/rs-group--rs1/statement-regarding-cyber-security-incident/9947372",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "date": "2026-12-30",
+   "headline": "Mozilla: AI bug finding became Firefox's biggest source of security bugs in 2026",
+   "what": "In a 30 December conference talk, Mozilla engineers said AI-driven bug finding became Firefox's largest source of security bugs between January and August 2026, and security reports rose more than sevenfold on the year before. Mozilla says its fixes ahead of Pwn2Own 2026 left Firefox with no successful hack there.",
+   "why": "Reports rose more than sevenfold. Defenders are using the same tools, with results.",
+   "source_label": "Chaos Computer Club 40C3 talk page, Frederik Braun and Christian Holler (abstrac",
+   "url": "https://media.ccc.de/v/40c3-3109-from-finding-bugs-to-shipping-fixes-scaling-firefox-security-in-the-age-of-llms",
+   "confidence": "medium",
+   "status": "verified"
+  },
   {
    "date": "2026-12-29",
    "headline": "South Korea's spy agency: North Korea stole a record 9.3 trillion won of crypto in 2026",
@@ -29,6 +79,46 @@
    "why": "A sector-wide defence response aimed at AI-assisted attacks.",
    "source_label": "Yonhap News Agency",
    "url": "https://www.yna.co.kr/view/AKR20261229083500002",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "date": "2026-12-29",
+   "headline": "BNG Bank incident leaves Dutch municipalities unable to pay welfare on time",
+   "what": "BNG Bank, the main bank for most Dutch municipalities, took systems offline from 28 December after a security incident. Several municipalities could not pay welfare benefits and living allowances on time. Two Dutch savings banks and two Belgian banks also limited online access as a precaution. It is unclear whether the events are linked.",
+   "why": "Benefit payments delayed by one bank's outage. Several Benelux banks also limited online access; no link shown.",
+   "source_label": "Security.NL (read directly); NL Times page was blocked",
+   "url": "https://www.security.nl/posting/967747/Gemeenten+kunnen+door+security-incident+bij+BNG+geen+uitkeringen+uitbetalen",
+   "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "date": "2026-12-29",
+   "headline": "Citrix cloud device-management service breached through a known, already-exploited Apache flaw",
+   "what": "Citrix said an attacker broke into its cloud Endpoint Management service on 24 December using CVE-2026-90436, a flaw in the unsupported Apache Axis 1.4 library that CISA had listed as exploited on 18 November. Citrix treats stored credentials as exposed and urges customers to rotate keys, directory, VPN and Wi-Fi passwords.",
+   "why": "A month-old KEV bug in an end-of-life library led to a cloud breach; customers told to rotate all stored credentials.",
+   "source_label": "SecurityWeek, relaying Citrix notice (page blocked to me; confirmed through sear",
+   "url": "https://www.securityweek.com/citrix-cloud-service-hacked-via-known-apache-vulnerability/",
+   "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "date": "2026-12-29",
+   "headline": "Google: attacker copied code from two Gemini 4 models in a test environment",
+   "what": "On 29 December Google said an attacker used an employee credential weakness on 24 and 25 December to copy code from versions of two Gemini 4 models in a standalone test environment. Google reports no sign of tampering or customer data access. Alphabet filed an SEC Item 1.05 report. Mistral AI separately reported a November sandbox intrusion.",
+   "why": "Frontier AI labs are now targets for code theft. Google says no customer data or unreleased models were reached.",
+   "source_label": "Google Security Blog (read directly); SEC 8-K page blocked",
+   "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+   "confidence": "high",
+   "status": "verified"
+  },
+  {
+   "date": "2026-12-29",
+   "headline": "Taiwan: attackers using AI tools may have taken records of 458,986 households from MyData",
+   "what": "Taiwan's Digital Ministry said on 29 December that attackers, using AI tools, got around an identity check on the MyData platform from early November. Records of 458,986 households, about 4.6% of the total, may have been taken. Earlier tests, including one AI code scan, missed the flaw; a different AI tool later rated it high risk.",
+   "why": "A national government data platform. An earlier AI code scan missed the flaw.",
+   "source_label": "Ministry of Digital Affairs press release (read directly, Chinese)",
+   "url": "https://moda.gov.tw/press/press-releases/21940",
    "confidence": "high",
    "status": "verified"
   },
@@ -79,6 +169,16 @@
    "why": "A wave across India's financial sector. No bank attributes its incident to AI.",
    "source_label": "Insurance Journal (Bloomberg) and The Hindu",
    "url": "https://www.insurancejournal.com/news/international/2026/12/28/897184.htm",
+   "confidence": "medium",
+   "status": "verified"
+  },
+  {
+   "date": "2026-12-28",
+   "headline": "Exploited severity-10 flaw in ByteDance AI-agent servers stays unpatched on npm",
+   "what": "Security firm Pluto Security reported on 28 December that CVE-2026-81735 (severity 10.0) in ByteDance's UI-TARS MCP servers lets anyone who can reach the server run commands. VulnCheck lists it as exploited. ByteDance fixed the source code but never published the fix to npm and archived the project on 9 November, so new installs stay vulnerable.",
+   "why": "AI-agent tooling abandoned with a known hole, still downloaded thousands of times a month.",
+   "source_label": "Pluto Security blog (read directly)",
+   "url": "https://pluto.security/blog/cvss-10-in-bytedance/",
    "confidence": "medium",
    "status": "verified"
   },

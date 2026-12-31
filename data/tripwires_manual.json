@@ -42,11 +42,14 @@
  {
   "id": "T9",
   "label": "2026 non-crypto $100M+ incidents, once disclosed",
-  "value_text": "3 documented so far; confirms at 12+ by 2027-06-30",
-  "as_of": "2026-12-18",
+  "value_text": "3 documented so far; Woolworths (A$1.0bn sales hit) and RS Group (revenue hit up to £100m) await profit figures; confirms at 12+ by 2027-06-30",
+  "as_of": "2026-12-31",
   "status": "watching",
-  "note": "Refutes at 6 or fewer by 2027-06-30.",
-  "sources": []
+  "note": "Refutes at 6 or fewer by 2027-06-30. Lost sales alone do not count under the catalogue rules; Woolworths reports its profit impact in February.",
+  "sources": [
+   "https://announcements.asx.com.au/asxpdf/20261231/pdf/078ch9sbwxfsw7.pdf",
+   "https://www.investegate.co.uk/announcement/rns/rs-group--rs1/statement-regarding-cyber-security-incident/9947372"
+  ]
  },
  {
   "id": "T10",
